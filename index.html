@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometry — Resource Hub</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --ink:     #1a1a1a;
+    --paper:   #faf8f4;
+    --rule:    #e8e4dc;
+    --soft:    #f0ece4;
+    --muted:   #7a7060;
+    --accent:  #c84b2f;
+    --accent2: #2e6b9e;
+    --accent3: #2a7a4b;
+    --hover:   #ebe7df;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ─────────────────────────────────────────────── */
+  header {
+    border-bottom: 2.5px solid var(--ink);
+    padding: 36px 48px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .site-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+
+  .site-title span {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .site-meta {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .site-meta .course {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .site-meta .tagline {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ── INTRO STRIP ─────────────────────────────────────────── */
+  .intro {
+    padding: 22px 48px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    background: var(--soft);
+  }
+
+  .intro p {
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 600px;
+  }
+
+  .intro p strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .intro-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .intro-pills span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--rule);
+    padding: 3px 9px;
+    color: var(--muted);
+    background: white;
+    border-radius: 2px;
+  }
+
+  /* ── MAIN GRID ───────────────────────────────────────────── */
+  main {
+    padding: 40px 48px 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  /* ── CARD ────────────────────────────────────────────────── */
+  .card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    border-color: var(--ink);
+    box-shadow: 3px 3px 0 0 var(--ink);
+    transform: translate(-1px, -1px);
+  }
+
+  .card-accent {
+    height: 3px;
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  .card-body {
+    padding: 20px 22px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.2px;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .card-features {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .card-features li {
+    list-style: none;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    gap: 7px;
+    align-items: baseline;
+  }
+
+  .card-features li::before {
+    content: '—';
+    color: var(--rule);
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+
+  .card-footer {
+    padding: 12px 22px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--soft);
+  }
+
+  .card-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .card-arrow {
+    font-size: 14px;
+    color: var(--muted);
+    transition: transform 0.2s, color 0.2s;
+  }
+
+  .card:hover .card-arrow {
+    transform: translateX(4px);
+    color: var(--ink);
+  }
+
+  /* ── SECTION DIVIDER ─────────────────────────────────────── */
+  .section-label {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .section-label h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  .section-label .rule-line {
+    height: 1px;
+    background: var(--rule);
+    flex: 1;
+  }
+
+  /* ── FEATURED CARD (full width) ──────────────────────────── */
+  .card.featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .card.featured .card-accent {
+    width: 4px;
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  .card.featured .card-body {
+    flex-direction: row;
+    gap: 32px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .card.featured .card-text {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card.featured .card-features {
+    flex: 1;
+    min-width: 200px;
+    margin-top: 0;
+    columns: 2;
+    column-gap: 16px;
+  }
+
+  .card.featured .card-features li {
+    break-inside: avoid;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  footer p {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  footer .note {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ── RESPONSIVE ──────────────────────────────────────────── */
+  @media (max-width: 640px) {
+    header, .intro, main, footer { padding-left: 20px; padding-right: 20px; }
+    .card.featured { flex-direction: column; }
+    .card.featured .card-accent { width: 100%; height: 3px; }
+    .card.featured .card-body { flex-direction: column; }
+    .site-meta { text-align: left; }
+    main { padding-top: 24px; }
+  }
+
+  /* ── STAGGER ANIMATION ───────────────────────────────────── */
+  .card {
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  main .section-label:nth-child(1) { animation: none; }
+  main > *:nth-child(1)  { animation-delay: 0.05s; }
+  main > *:nth-child(2)  { animation-delay: 0.10s; }
+  main > *:nth-child(3)  { animation-delay: 0.15s; }
+  main > *:nth-child(4)  { animation-delay: 0.20s; }
+  main > *:nth-child(5)  { animation-delay: 0.25s; }
+  main > *:nth-child(6)  { animation-delay: 0.30s; }
+  main > *:nth-child(7)  { animation-delay: 0.35s; }
+  main > *:nth-child(8)  { animation-delay: 0.40s; }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ──────────────────────────────────────────────────────── -->
+<header>
+  <div>
+    <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Geometry Resources</p>
+    <h1 class="site-title">Theorems, Tools <span>&amp; Proofs</span></h1>
+  </div>
+  <div class="site-meta">
+    <span class="course">10th Grade Geometry</span>
+    <span class="tagline">Reference materials for every unit</span>
+  </div>
+</header>
+
+<!-- ── INTRO ────────────────────────────────────────────────────────── -->
+<div class="intro">
+  <p>Everything you need for this course — in one place. Each tool below opens directly in your browser, no login required. Use the <strong>Cheat Sheet</strong> during homework, the <strong>Interactive Lessons</strong> to build intuition, and the <strong>Visual Reasons</strong> guide before a proof quiz.</p>
+  <div class="intro-pills">
+    <span>No login</span>
+    <span>Mobile friendly</span>
+    <span>Free</span>
+  </div>
+</div>
+
+<!-- ── MAIN CONTENT ──────────────────────────────────────────────────── -->
+<main>
+
+  <!-- REFERENCE TOOLS -->
+  <div class="section-label">
+    <h2>Reference &amp; Review</h2>
+    <div class="rule-line"></div>
+  </div>
+
+  <!-- Cheat Sheet — featured -->
+  <a href="Geometry_cheat_sheet2.html" class="card featured">
+    <div class="card-accent" style="background:var(--accent)"></div>
+    <div class="card-body">
+      <div class="card-text">
+        <span class="card-tag">Quick reference</span>
+        <h2 class="card-title">Geometry Cheat Sheet</h2>
+        <p class="card-desc">The complete tabbed reference — every proof reason, transformation rule, congruence criterion, and circle theorem on one page. Built for quick look-up during homework or test review.</p>
+      </div>
+      <ul class="card-features">
+        <li>All proof reasons with definitions</li>
+        <li>Full transformation coordinate rules</li>
+        <li>Rotation about any center</li>
+        <li>Reflections across any line</li>
+        <li>Congruence &amp; similarity criteria</li>
+        <li>CPCTC usage guide</li>
+        <li>Parallel line angle pairs + converses</li>
+        <li>Polygon angle sum formulas</li>
+        <li>Circle theorems &amp; arc formulas</li>
+        <li>Inscribed angle theorem</li>
+        <li>19 practice Q&amp;A with answers</li>
+        <li>Compass construction steps</li>
+      </ul>
+    </div>
+    <div class="card-footer" style="min-width:120px;flex-direction:column;align-items:flex-end;justify-content:space-between;border-top:none;border-left:1px solid var(--rule)">
+      <span class="card-type">7 tabs</span>
+      <span class="card-arrow">→</span>
+    </div>
+  </a>
+
+  <!-- Proof Reasons Visual Guide -->
+  <a href="geometry-reasons-v4.html" class="card">
+    <div class="card-accent" style="background:var(--accent2)"></div>
+    <div class="card-body">
+      <span class="card-tag">Visual guide</span>
+      <h2 class="card-title">Geometry Reasons — Illustrated</h2>
+      <p class="card-desc">Every major proof reason shown with a step-by-step animated diagram. See each angle relationship, segment theorem, and transformation build up from scratch.</p>
+      <ul class="card-features">
+        <li>Vertically opposite angles</li>
+        <li>Angles on a straight line / at a point</li>
+        <li>Triangle angle sum proof</li>
+        <li>Exterior angle theorem</li>
+        <li>Isosceles base angles</li>
+        <li>Perpendicular bisector construction</li>
+        <li>Parallel line angle pairs (F, Z, C)</li>
+        <li>SSS, SAS, ASA, AAS with live sliders</li>
+      </ul>
+    </div>
+    <div class="card-footer">
+      <span class="card-type">Interactive · 8 diagrams</span>
+      <span class="card-arrow">→</span>
+    </div>
+  </a>
+
+  <!-- INTERACTIVE LESSONS -->
+  <div class="section-label" style="margin-top:8px">
+    <h2>Interactive Lessons</h2>
+    <div class="rule-line"></div>
+  </div>
+
+  <!-- Lessons -->
+  <a href="geometry_lessons_2.html" class="card">
+    <div class="card-accent" style="background:var(--accent3)"></div>
+    <div class="card-body">
+      <span class="card-tag">Lesson notes</span>
+      <h2 class="card-title">Geometry Lessons</h2>
+      <p class="card-desc">Worked examples, teaching notes, and common misconceptions for each major topic — with interactive canvases where you can explore transformations and circles directly.</p>
+      <ul class="card-features">
+        <li>Transformations with coordinate rules</li>
+        <li>Circles &amp; completing the square</li>
+        <li>Congruence &amp; similarity</li>
+        <li>Common error callouts</li>
+      </ul>
+    </div>
+    <div class="card-footer">
+      <span class="card-type">4 units · Interactive</span>
+      <span class="card-arrow">→</span>
+    </div>
+  </a>
+
+  <!-- Construction Guide -->
+  <a href="construction-guide.html" class="card">
+    <div class="card-accent" style="background:var(--accent)"></div>
+    <div class="card-body">
+      <span class="card-tag">Step-by-step</span>
+      <h2 class="card-title">Construction Guide</h2>
+      <p class="card-desc">Compass and straightedge constructions animated step by step. Follow along, pause at each step, and see exactly where to place the compass each time.</p>
+      <ul class="card-features">
+        <li>Perpendicular bisector</li>
+        <li>Angle bisector</li>
+        <li>Equilateral triangle</li>
+        <li>Copy a segment / angle</li>
+      </ul>
+    </div>
+    <div class="card-footer">
+      <span class="card-type">Animated · Step-through</span>
+      <span class="card-arrow">→</span>
+    </div>
+  </a>
+
+  <!-- HOW TO USE -->
+  <div class="section-label" style="margin-top:8px">
+    <h2>How to Use These Tools</h2>
+    <div class="rule-line"></div>
+  </div>
+
+  <!-- Tips card 1 -->
+  <div class="card" style="cursor:default">
+    <div class="card-accent" style="background:var(--rule)"></div>
+    <div class="card-body">
+      <span class="card-tag">During homework</span>
+      <h2 class="card-title" style="font-size:15px">Look things up fast</h2>
+      <p class="card-desc">Keep the <strong style="color:var(--ink)">Cheat Sheet</strong> open in a tab alongside your homework. Use the tab bar at the top to jump to the right section — Proof Reasons, Transformations, Parallel Lines, etc. The Q&amp;A tab at the end has 19 worked problems you can check yourself against.</p>
+    </div>
+  </div>
+
+  <!-- Tips card 2 -->
+  <div class="card" style="cursor:default">
+    <div class="card-accent" style="background:var(--rule)"></div>
+    <div class="card-body">
+      <span class="card-tag">Before a quiz</span>
+      <h2 class="card-title" style="font-size:15px">Review with the visuals</h2>
+      <p class="card-desc">The <strong style="color:var(--ink)">Reasons guide</strong> steps through each diagram so you see why the angle relationships work, not just what they are. For the congruence tab, drag the sliders on SSS/SAS/ASA/AAS to see what "uniquely determines" a triangle actually means.</p>
+    </div>
+  </div>
+
+  <!-- Tips card 3 -->
+  <div class="card" style="cursor:default">
+    <div class="card-accent" style="background:var(--rule)"></div>
+    <div class="card-body">
+      <span class="card-tag">Transformations unit</span>
+      <h2 class="card-title" style="font-size:15px">Coordinate rules in one place</h2>
+      <p class="card-desc">The Cheat Sheet Transformations tab has a table with every rule — reflections across x = a, rotations about any point, dilations about any center. If you can only remember one thing: for 90° CCW, <strong style="color:var(--ink)">swap coordinates then negate the first</strong>. (x, y) → (−y, x).</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ────────────────────────────────────────────────────────── -->
+<footer>
+  <p>Geometry Resource Hub · 10th Grade</p>
+  <span class="note">All tools work offline once loaded. Bookmark this page.</span>
+</footer>
+
+</body>
+</html>

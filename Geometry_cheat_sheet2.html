@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometry Cheat Sheet</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --ink: #1a1a1a;
+    --paper: #faf8f4;
+    --rule: #e8e4dc;
+    --accent: #c84b2f;
+    --accent2: #2e6b9e;
+    --accent3: #2a7a4b;
+    --soft: #f0ece4;
+    --muted: #7a7060;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 36px 32px;
+  }
+
+  /* HEADER */
+  .header {
+    border-bottom: 2.5px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+  }
+  .header .sub {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* SECTION TABS */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .tab {
+    padding: 6px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    background: white;
+    color: var(--muted);
+    transition: all 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .tab:hover { border-color: var(--ink); color: var(--ink); }
+  .tab.active { background: var(--ink); color: white; border-color: var(--ink); }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* TWO COLUMN LAYOUT */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media (max-width: 680px) { .cols, .cols3 { grid-template-columns: 1fr; } }
+
+  /* CARD */
+  .card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 16px 18px;
+    break-inside: avoid;
+  }
+  .card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+    font-weight: 400;
+    margin-bottom: 10px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .card h3.red { color: var(--accent); }
+  .card h3.blue { color: var(--accent2); }
+  .card h3.green { color: var(--accent3); }
+
+  /* PROOF TABLE */
+  table.proof {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  table.proof th {
+    background: var(--soft);
+    text-align: left;
+    padding: 5px 10px;
+    font-weight: 500;
+    border: 1px solid var(--rule);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  table.proof td {
+    padding: 6px 10px;
+    border: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  table.proof tr:nth-child(even) td { background: #fdfcfa; }
+  table.proof td:first-child { width: 28px; color: var(--muted); font-family: 'DM Mono', monospace; }
+  table.proof td:nth-child(2) { width: 50%; }
+  table.proof td:last-child { color: var(--accent2); font-style: italic; }
+
+  /* DEFINITION LIST */
+  dl.defs dt {
+    font-weight: 500;
+    margin-top: 8px;
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+  }
+  dl.defs dt:first-child { margin-top: 0; }
+  dl.defs dd {
+    color: var(--muted);
+    padding-left: 12px;
+    margin-top: 1px;
+    font-size: 12px;
+  }
+
+  /* REASON PILL */
+  .pill {
+    display: inline-block;
+    background: var(--soft);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--accent2);
+    margin: 2px 2px 2px 0;
+  }
+
+  /* STEPS */
+  ol.steps { padding-left: 18px; }
+  ol.steps li { margin-bottom: 5px; }
+  ol.steps li strong { color: var(--accent); }
+
+  ul.bullets { padding-left: 16px; }
+  ul.bullets li { margin-bottom: 4px; }
+
+  /* FORMULA BOX */
+  .formula {
+    background: var(--soft);
+    border-left: 3px solid var(--accent);
+    padding: 8px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    margin: 8px 0;
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* Q&A */
+  .qa-item {
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .qa-q {
+    background: var(--soft);
+    padding: 10px 16px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 12.5px;
+  }
+  .qa-q:hover { background: #ebe7df; }
+  .qa-q .arrow { color: var(--muted); font-size: 11px; margin-top: 2px; flex-shrink: 0; transition: transform 0.2s; }
+  .qa-q.open .arrow { transform: rotate(180deg); }
+  .qa-a {
+    display: none;
+    padding: 12px 16px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    background: white;
+  }
+  .qa-a.open { display: block; }
+  .qa-a table.proof { margin-top: 10px; }
+  .qa-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-right: 4px;
+  }
+
+  /* SECTION HEADER */
+  .sec-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .sec-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+  }
+  .sec-header .rule { flex: 1; height: 1px; background: var(--rule); }
+
+  /* CONGRUENCE CRITERIA TABLE */
+  table.criteria {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  table.criteria th {
+    background: var(--ink);
+    color: white;
+    padding: 6px 10px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+  table.criteria td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  table.criteria tr:last-child td { border-bottom: none; }
+  table.criteria td:first-child {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    width: 50px;
+  }
+  table.criteria .no { color: var(--accent); font-weight: 500; }
+  table.criteria .yes { color: var(--accent3); font-weight: 500; }
+
+  /* TRANSFORMATION BOX */
+  .transform-card {
+    border-left: 3px solid var(--accent2);
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    background: white;
+    border-radius: 0 2px 2px 0;
+  }
+  .transform-card h4 {
+    font-weight: 500;
+    font-size: 12.5px;
+    margin-bottom: 4px;
+    color: var(--accent2);
+  }
+  .transform-card p { font-size: 12px; color: var(--muted); }
+
+  /* CIRCLE SECTION */
+  .circle-fact {
+    border-left: 3px solid var(--accent3);
+    padding: 6px 12px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .circle-fact strong { color: var(--accent3); }
+
+  /* TRANSFORMATION RULE TABLE */
+  table.rules { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
+  table.rules th { background:var(--soft); padding:5px 10px; font-weight:500; font-size:11px;
+    letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border:1px solid var(--rule); text-align:left; }
+  table.rules td { padding:6px 10px; border:1px solid var(--rule); vertical-align:top; }
+  table.rules tr:nth-child(even) td { background:#fdfcfa; }
+  table.rules td:first-child { font-family:'DM Mono',monospace; font-size:12px; font-weight:500;
+    color:var(--accent2); white-space:nowrap; }
+  table.rules td:nth-child(2) { font-family:'DM Mono',monospace; font-size:12px; color:var(--accent); }
+  table.rules td:nth-child(3) { font-family:'DM Mono',monospace; font-size:11.5px; color:var(--accent3); }
+  table.rules td:last-child  { font-size:11px; color:var(--muted); }
+  table.rules .nr td:first-child { color:var(--accent); }
+  table.rules .nr td:nth-child(2){ color:var(--muted); }
+  .badge-rigid    { display:inline-block; background:#e4f4eb; color:var(--accent3); font-size:10px;
+    font-weight:500; padding:1px 7px; border-radius:2px; letter-spacing:.04em; margin-left:6px; }
+  .badge-nonrigid { display:inline-block; background:#fce8e3; color:var(--accent);  font-size:10px;
+    font-weight:500; padding:1px 7px; border-radius:2px; letter-spacing:.04em; margin-left:6px; }
+
+  /* PRINT */
+  @media print {
+    .tabs { display: none; }
+    .section { display: block !important; page-break-after: always; }
+    .qa-a { display: block !important; }
+    body { font-size: 11px; }
+    .page { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <h1>Geometry Cheat Sheet</h1>
+    <span class="sub">Constructions · Proofs · Transformations · Congruence · Similarity · Circles</span>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="show('proofs')">Proof Reasons</div>
+    <div class="tab" onclick="show('constructions')">Constructions</div>
+    <div class="tab" onclick="show('transformations')">Transformations</div>
+    <div class="tab" onclick="show('congruence')">Congruence</div>
+    <div class="tab" onclick="show('parallel')">Parallel Lines</div>
+    <div class="tab" onclick="show('circles')">Circles</div>
+    <div class="tab" onclick="show('qa')">Q &amp; A Practice</div>
+  </div>
+
+  <!-- ═══════════════ PROOF REASONS ═══════════════ -->
+  <div class="section active" id="sec-proofs">
+    <div class="sec-header"><h2>Proof Reasons &amp; Definitions</h2><div class="rule"></div></div>
+    <div class="cols">
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="red">Angle Reasons</h3>
+          <dl class="defs">
+            <dt>Definition of right angle</dt><dd>An angle measuring exactly 90°</dd>
+            <dt>Definition of straight angle</dt><dd>An angle measuring exactly 180°</dd>
+            <dt>Linear Pair Postulate</dt><dd>If two angles form a linear pair, they are supplementary (sum = 180°)</dd>
+            <dt>Vertical Angles Theorem</dt><dd>Vertical angles are congruent</dd>
+            <dt>Definition of supplementary</dt><dd>Two angles whose measures sum to 180°</dd>
+            <dt>Definition of complementary</dt><dd>Two angles whose measures sum to 90°</dd>
+            <dt>Angle Addition Postulate</dt><dd>If B is in the interior of ∠AOC, then m∠AOB + m∠BOC = m∠AOC</dd>
+            <dt>Definition of angle bisector</dt><dd>A ray that divides an angle into two congruent angles</dd>
+            <dt>Congruent Supplements Theorem</dt><dd>If two angles are supplementary to the same angle, they are congruent</dd>
+            <dt>Congruent Complements Theorem</dt><dd>If two angles are complementary to the same angle, they are congruent</dd>
+          </dl>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="blue">Segment Reasons</h3>
+          <dl class="defs">
+            <dt>Definition of midpoint</dt><dd>A point that divides a segment into two congruent segments</dd>
+            <dt>Segment Addition Postulate</dt><dd>If B is between A and C, then AB + BC = AC</dd>
+            <dt>Definition of segment bisector</dt><dd>A line, ray, or segment that passes through the midpoint</dd>
+            <dt>Definition of perpendicular bisector</dt><dd>A line perpendicular to a segment at its midpoint</dd>
+            <dt>Perpendicular Bisector Theorem</dt><dd>Any point on the perp. bisector of a segment is equidistant from the endpoints</dd>
+          </dl>
+        </div>
+        <div class="card">
+          <h3 class="green">Algebraic Reasons (used in proofs)</h3>
+          <dl class="defs">
+            <dt>Reflexive Property</dt><dd>Any quantity equals itself: a = a, or ∠A ≅ ∠A</dd>
+            <dt>Symmetric Property</dt><dd>If a = b, then b = a</dd>
+            <dt>Transitive Property</dt><dd>If a = b and b = c, then a = c</dd>
+            <dt>Addition Property of Equality</dt><dd>If a = b, then a + c = b + c</dd>
+            <dt>Subtraction Property of Equality</dt><dd>If a = b, then a − c = b − c</dd>
+            <dt>Multiplication Property of Equality</dt><dd>If a = b, then ac = bc</dd>
+            <dt>Division Property of Equality</dt><dd>If a = b and c ≠ 0, then a/c = b/c</dd>
+            <dt>Substitution Property</dt><dd>If a = b, then a can replace b in any equation</dd>
+            <dt>Definition of congruence</dt><dd>Two figures are ≅ if they have the same measure</dd>
+          </dl>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="red">Triangle Reasons</h3>
+          <dl class="defs">
+            <dt>Triangle Sum Theorem</dt><dd>The sum of angles in a triangle = 180°</dd>
+            <dt>Exterior Angle Theorem</dt><dd>An exterior angle = sum of the two non-adjacent interior angles</dd>
+            <dt>Base Angles Theorem</dt><dd>In an isosceles triangle, base angles are congruent</dd>
+            <dt>Converse of Base Angles Thm</dt><dd>If two angles of a triangle are ≅, the opposite sides are ≅</dd>
+            <dt>CPCTC</dt><dd>Corresponding Parts of Congruent Triangles are Congruent — used AFTER proving triangles ≅</dd>
+            <dt>AAS / ASA / SAS / SSS / HL</dt><dd>Triangle congruence criteria (see Congruence tab)</dd>
+          </dl>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="blue">Parallel Line Reasons</h3>
+          <dl class="defs">
+            <dt>Corresponding Angles Postulate</dt><dd>Parallel lines cut by transversal → corresponding angles ≅</dd>
+            <dt>Alternate Interior Angles Thm</dt><dd>Parallel lines → alt. interior angles ≅</dd>
+            <dt>Alternate Exterior Angles Thm</dt><dd>Parallel lines → alt. exterior angles ≅</dd>
+            <dt>Co-interior / Same-side Interior</dt><dd>Parallel lines → co-interior angles supplementary (sum 180°)</dd>
+            <dt>Converse of each above</dt><dd>If the angle relationship holds → lines are parallel</dd>
+            <dt>Definition of parallel lines</dt><dd>Lines in the same plane that never intersect</dd>
+            <dt>Parallel Postulate</dt><dd>Through a point not on a line, exactly one parallel line exists</dd>
+          </dl>
+        </div>
+        <div class="card">
+          <h3 class="green">Parallelogram &amp; Polygon Reasons</h3>
+          <dl class="defs">
+            <dt>Definition of parallelogram</dt><dd>Quadrilateral with both pairs of opposite sides parallel</dd>
+            <dt>Opposite sides of ▱ are ≅</dt><dd>Property of parallelograms</dd>
+            <dt>Opposite angles of ▱ are ≅</dt><dd>Property of parallelograms</dd>
+            <dt>Diagonals of ▱ bisect each other</dt><dd>Property of parallelograms</dd>
+            <dt>Alternate Interior Angles</dt><dd>Used with parallel opposite sides of a parallelogram</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px">
+      <div class="card">
+        <h3 class="red">Quick Reason Lookup — Common Proof Lines</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
+          <span class="pill">Given</span>
+          <span class="pill">Definition of midpoint</span>
+          <span class="pill">Reflexive Property</span>
+          <span class="pill">Linear Pair Postulate</span>
+          <span class="pill">Vertical Angles Theorem</span>
+          <span class="pill">Substitution Property of Equality</span>
+          <span class="pill">Subtraction Property of Equality</span>
+          <span class="pill">Addition Property of Equality</span>
+          <span class="pill">Transitive Property</span>
+          <span class="pill">CPCTC</span>
+          <span class="pill">Definition of congruence</span>
+          <span class="pill">Triangle Sum Theorem</span>
+          <span class="pill">Alternate Interior Angles Thm</span>
+          <span class="pill">Corresponding Angles Postulate</span>
+          <span class="pill">Co-interior Angles are Supplementary</span>
+          <span class="pill">SAS / ASA / SSS / AAS / HL</span>
+          <span class="pill">Base Angles Theorem</span>
+          <span class="pill">Perpendicular Bisector Theorem</span>
+          <span class="pill">Definition of parallelogram</span>
+          <span class="pill">Opposite sides of ▱ are ≅</span>
+          <span class="pill">Angle Addition Postulate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ CONSTRUCTIONS ═══════════════ -->
+  <div class="section" id="sec-constructions">
+    <div class="sec-header"><h2>Compass &amp; Straightedge Constructions</h2><div class="rule"></div></div>
+    <div class="cols">
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="red">Perpendicular Bisector of Segment AB</h3>
+          <ol class="steps">
+            <li>Open compass to <strong>more than half</strong> the length of AB.</li>
+            <li>Place compass at <strong>A</strong>, draw an arc above and below the segment.</li>
+            <li>Without changing compass width, place at <strong>B</strong>, draw arcs above and below — they should intersect the first arcs.</li>
+            <li>Mark the two intersection points as <strong>P</strong> and <strong>Q</strong>.</li>
+            <li>Draw line PQ with straightedge. This is the perpendicular bisector.</li>
+            <li>Mark the midpoint M where PQ crosses AB (make a small tick mark on AB and a right-angle symbol).</li>
+          </ol>
+          <div class="formula">Mark equal arc lengths with matching tick marks on AM and MB to show they're equal.</div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="blue">Perpendicular from a Point to a Line</h3>
+          <ol class="steps">
+            <li>From point P (not on line), open compass and draw an arc that <strong>crosses the line in two points</strong> A and B.</li>
+            <li>From A and B, draw equal arcs on the opposite side of P — label intersection Q.</li>
+            <li>Draw line PQ. It is perpendicular to the original line.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3 class="green">Angle Bisector</h3>
+          <ol class="steps">
+            <li>Place compass at the <strong>vertex</strong> of the angle; draw an arc crossing both sides — label intersections A and B.</li>
+            <li>Place compass at <strong>A</strong>, draw an arc in the interior of the angle.</li>
+            <li>Same radius at <strong>B</strong>, draw another arc — label intersection P.</li>
+            <li>Draw a ray from the vertex through P. This bisects the angle.</li>
+          </ol>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="red">Equilateral Triangle on Segment AB</h3>
+          <ol class="steps">
+            <li>Set compass width to exactly <strong>AB</strong>.</li>
+            <li>Place at <strong>A</strong>, draw a full arc above the segment.</li>
+            <li>Place at <strong>B</strong> (same width), draw another arc — label intersection <strong>C</strong>.</li>
+            <li>Connect A–C and B–C with straightedge.</li>
+            <li>Triangle ABC is equilateral (all sides = AB by construction).</li>
+          </ol>
+          <div class="formula">Why it works: all three sides were constructed equal to AB using the same compass width → equilateral by definition.</div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="blue">Copy a Segment</h3>
+          <ol class="steps">
+            <li>Draw a ray. Mark starting point P.</li>
+            <li>Set compass to length AB.</li>
+            <li>Place at P, mark arc to get Q. PQ ≅ AB.</li>
+          </ol>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="green">Copy an Angle</h3>
+          <ol class="steps">
+            <li>Draw a ray with endpoint P.</li>
+            <li>At original angle vertex, draw an arc crossing both sides — label A, B.</li>
+            <li>Same radius at P — draw an arc crossing the ray, label D.</li>
+            <li>Set compass to chord AB. From D, mark same arc length — label E.</li>
+            <li>Draw ray PE. ∠EPD ≅ original angle.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3 class="red">Perpendicular Bisector of Chord (Circle)</h3>
+          <ol class="steps">
+            <li>Given chord AB inside circle with center O.</li>
+            <li>Construct the perpendicular bisector of AB exactly as above.</li>
+            <li><strong>Why it passes through O:</strong> Every point on circle is equidistant from O (definition of circle). A and B are both on the circle, so O is equidistant from A and B. By the Perpendicular Bisector Theorem, O must lie on the perp. bisector of AB.</li>
+          </ol>
+          <div class="formula">Definition of circle: all points on the circle are the same distance (radius) from the center O.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ TRANSFORMATIONS ═══════════════ -->
+  <div class="section" id="sec-transformations">
+    <div class="sec-header"><h2>Transformations</h2><div class="rule"></div></div>
+    <p style="margin-bottom:12px;font-size:12.5px;color:var(--muted)">A <strong style="color:var(--ink)">rigid transformation</strong> (isometry) preserves distance and angle measure — image is <strong style="color:var(--ink)">congruent</strong> to pre-image. A <strong style="color:var(--ink)">dilation</strong> preserves shape but changes size — image is <strong style="color:var(--ink)">similar</strong> to pre-image.</p>
+
+    <!-- MASTER COORDINATE RULES TABLE -->
+    <div class="card" style="margin-bottom:20px">
+      <h3 class="red">Coordinate Rules — All Transformations</h3>
+      <table class="rules">
+        <tr><th>Transformation</th><th>(x, y) maps to</th><th>Example: P(3, 1)</th><th>Key note</th></tr>
+        <tr><td>Translate by ⟨a, b⟩ <span class="badge-rigid">rigid</span></td><td>(x+a, y+b)</td><td>(3+a, 1+b)</td><td>Right a, up b. Plug in (0,0): output = vector.</td></tr>
+        <tr><td>Reflect across x-axis <span class="badge-rigid">rigid</span></td><td>(x, −y)</td><td>(3, −1)</td><td>y flips; x unchanged.</td></tr>
+        <tr><td>Reflect across y-axis <span class="badge-rigid">rigid</span></td><td>(−x, y)</td><td>(−3, 1)</td><td>x flips; y unchanged.</td></tr>
+        <tr><td>Reflect across y = x <span class="badge-rigid">rigid</span></td><td>(y, x)</td><td>(1, 3)</td><td>Swap coordinates.</td></tr>
+        <tr><td>Reflect across y = −x <span class="badge-rigid">rigid</span></td><td>(−y, −x)</td><td>(−1, −3)</td><td>Swap then negate both.</td></tr>
+        <tr><td>Reflect across x = a <span class="badge-rigid">rigid</span></td><td>(2a−x, y)</td><td>if a=1: (−1, 1)</td><td>x mirrors around a; y unchanged.</td></tr>
+        <tr><td>Reflect across y = b <span class="badge-rigid">rigid</span></td><td>(x, 2b−y)</td><td>if b=2: (3, 3)</td><td>y mirrors around b; x unchanged.</td></tr>
+        <tr><td>Rotate 90° CCW about origin <span class="badge-rigid">rigid</span></td><td>(−y, x)</td><td>(−1, 3)</td><td>Swap, then negate new x.</td></tr>
+        <tr><td>Rotate 180° about origin <span class="badge-rigid">rigid</span></td><td>(−x, −y)</td><td>(−3, −1)</td><td>Negate both. Same as two reflections across axes.</td></tr>
+        <tr><td>Rotate 270° CCW (= 90° CW) <span class="badge-rigid">rigid</span></td><td>(y, −x)</td><td>(1, −3)</td><td>Swap, then negate new y.</td></tr>
+        <tr class="nr"><td>Dilation, scale k about origin <span class="badge-nonrigid">not rigid</span></td><td>(kx, ky)</td><td>(3k, k)</td><td>k &gt; 1 enlarges; 0 &lt; k &lt; 1 shrinks.</td></tr>
+        <tr class="nr"><td>Dilation, scale k about center C(a,b) <span class="badge-nonrigid">not rigid</span></td><td>(a+k(x−a), b+k(y−b))</td><td>varies</td><td>Translate so C is origin, dilate, translate back.</td></tr>
+      </table>
+    </div>
+
+    <div class="cols" style="margin-bottom:20px">
+      <div>
+        <!-- TRANSLATION -->
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="blue">Translation <span class="badge-rigid">rigid</span></h3>
+          <p style="font-size:12px;margin-bottom:6px">Every point moves the same direction and distance. Orientation preserved.</p>
+          <div class="formula">(x, y) → (x + a, y + b)
+Translate by ⟨3, −2⟩:
+  A(1, 4) → A′(4, 2)
+  B(0, 0) → B′(3, −2)
+Sign check: plug (0,0) in — output equals the vector ⟨a, b⟩.</div>
+          <p style="font-size:11px;color:var(--muted);margin-top:6px">⚠ Common error: (x+3, y−2) does NOT mean left 3, up 2. Always test (0,0) first.</p>
+        </div>
+
+        <!-- REFLECTIONS -->
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="red">Reflections <span class="badge-rigid">rigid</span></h3>
+          <p style="font-size:12px;margin-bottom:6px">Orientation reverses on every reflection. The line of reflection is the perpendicular bisector of every PP′ segment.</p>
+          <dl class="defs">
+            <dt>Across x-axis</dt><dd>(x, y) → (x, −y)&nbsp;&nbsp;—&nbsp;y flips</dd>
+            <dt>Across y-axis</dt><dd>(x, y) → (−x, y)&nbsp;&nbsp;—&nbsp;x flips</dd>
+            <dt>Across y = x</dt><dd>(x, y) → (y, x)&nbsp;&nbsp;—&nbsp;swap</dd>
+            <dt>Across y = −x</dt><dd>(x, y) → (−y, −x)&nbsp;&nbsp;—&nbsp;swap &amp; negate</dd>
+            <dt>Across x = a</dt><dd>(x, y) → (2a−x, y)</dd>
+            <dt>Across y = b</dt><dd>(x, y) → (x, 2b−y)</dd>
+          </dl>
+          <div class="formula">Across x = 2:  P(5, 3) → P′(2·2−5, 3) = P′(−1, 3)
+Across y = 1:  Q(4, 6) → Q′(4, 2·1−6) = Q′(4, −4)</div>
+        </div>
+
+        <!-- ROTATIONS ABOUT ORIGIN -->
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="green">Rotations about the Origin <span class="badge-rigid">rigid</span></h3>
+          <dl class="defs">
+            <dt>90° CCW</dt><dd>(x, y) → (−y, x)</dd>
+            <dt>180°</dt><dd>(x, y) → (−x, −y)</dd>
+            <dt>270° CCW = 90° CW</dt><dd>(x, y) → (y, −x)</dd>
+            <dt>360°</dt><dd>(x, y) → (x, y)&nbsp;&nbsp;identity</dd>
+          </dl>
+          <div class="formula">Memory: 90° CCW → SWAP, then NEGATE the first coord.
+Chain check — apply 90° rule twice → should get 180°:
+  (x,y) →⁹⁰ (−y, x) →⁹⁰ (−x, −y) ✓
+
+P(4, 1):
+  90° CCW  → (−1, 4)
+  180°     → (−4, −1)
+  270° CCW → (1, −4)</div>
+        </div>
+      </div>
+
+      <div>
+        <!-- ROTATION ABOUT ANY POINT -->
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="red">Rotation about Any Point C(a, b) <span class="badge-rigid">rigid</span></h3>
+          <p style="font-size:12px;margin-bottom:6px">Three-step process: shift → rotate → shift back.</p>
+          <ol class="steps" style="font-size:12px">
+            <li><strong>Translate</strong> so that C maps to the origin: subtract (a, b) from all points.</li>
+            <li><strong>Apply</strong> the standard origin rotation rule.</li>
+            <li><strong>Translate back</strong>: add (a, b) to all points.</li>
+          </ol>
+          <div class="formula">Rotate Q(5, 2) by 90° CCW about C(1, 3):
+  Step 1 — shift:       (5−1, 2−3) = (4, −1)
+  Step 2 — rotate 90°:  (−y, x) = (1, 4)
+  Step 3 — shift back:  (1+1, 4+3) = Q′(2, 7)</div>
+        </div>
+
+        <!-- DILATION -->
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="blue">Dilation <span class="badge-nonrigid">not rigid</span></h3>
+          <p style="font-size:12px;margin-bottom:6px">Preserves shape (angles) but changes size. Pre-image and image are <strong>similar</strong>, not congruent (unless k = 1).</p>
+          <dl class="defs">
+            <dt>About origin, scale k</dt><dd>(x, y) → (kx, ky)</dd>
+            <dt>About center C(a, b)</dt><dd>(x, y) → (a+k(x−a), b+k(y−b))</dd>
+          </dl>
+          <div class="formula">k = 2, about origin:   A(3, 1) → A′(6, 2)
+k = ½, about origin:   B(4, 6) → B′(2, 3)
+k = 2, about C(1, 1): A(3, 1) → (1+2·2, 1+2·0) = A′(5, 1)</div>
+        </div>
+
+        <!-- COMPOSITIONS -->
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="green">Compositions (sequences)</h3>
+          <p style="font-size:12px;margin-bottom:6px">Apply transformations one at a time, left to right as written.</p>
+          <div class="formula">Reflect △PQR across y-axis, then translate ⟨2, −1⟩:
+  P(3, 1) → reflect → (−3, 1) → translate → (−1, 0)
+
+Order matters: T then R ≠ R then T in general.</div>
+          <dl class="defs" style="margin-top:8px">
+            <dt>2 reflections across ∥ lines</dt><dd>= translation (distance = 2× gap)</dd>
+            <dt>2 reflections across intersecting lines</dt><dd>= rotation (angle = 2× angle between lines)</dd>
+          </dl>
+        </div>
+
+        <!-- ORIENTATION + CONGRUENCE -->
+        <div class="card">
+          <h3 class="blue">Orientation &amp; Congruence</h3>
+          <dl class="defs">
+            <dt>Orientation preserved</dt><dd>Translation, rotation — same "handedness"</dd>
+            <dt>Orientation reversed</dt><dd>Reflection, or any odd number of reflections</dd>
+            <dt>Rigid → congruent (≅)</dt><dd>Translate, reflect, rotate</dd>
+            <dt>Non-rigid → similar (~)</dt><dd>Dilation (+ optional rigid)</dd>
+          </dl>
+          <p style="font-size:11px;color:var(--muted);margin-top:8px">If orientation reversed AND size unchanged → a reflection is involved. If orientation preserved AND size unchanged → translation or rotation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="red">Midpoint Rotation Argument (common proof type)</h3>
+      <p style="font-size:12px;margin-bottom:8px">Given: M is the midpoint of both AC and BD. Prove △AMB ≅ △CMD.</p>
+      <div class="cols" style="gap:16px">
+        <div>
+          <p style="font-size:12px;font-weight:500;margin-bottom:4px">Two-column proof version:</p>
+          <ul class="bullets" style="font-size:12px">
+            <li>AM = CM — definition of midpoint</li>
+            <li>BM = DM — definition of midpoint</li>
+            <li>∠AMB ≅ ∠CMD — vertical angles</li>
+            <li>∴ △AMB ≅ △CMD by <strong>SAS</strong></li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-size:12px;font-weight:500;margin-bottom:4px">Transformation version:</p>
+          <p style="font-size:12px;color:var(--muted)">A 180° rotation about M maps A→C and B→D (M is the midpoint of both segments). Rotation is rigid, so the image is congruent to the pre-image. △AMB ≅ △CMD.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ CONGRUENCE ═══════════════ -->
+  <div class="section" id="sec-congruence">
+    <div class="sec-header"><h2>Triangle Congruence &amp; Types</h2><div class="rule"></div></div>
+    <div class="cols">
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="red">Congruence Criteria</h3>
+          <table class="criteria">
+            <tr><th>Name</th><th>What you need</th><th>Valid?</th></tr>
+            <tr><td>SSS</td><td>All 3 sides equal</td><td class="yes">✓ Yes</td></tr>
+            <tr><td>SAS</td><td>2 sides + included angle</td><td class="yes">✓ Yes</td></tr>
+            <tr><td>ASA</td><td>2 angles + included side</td><td class="yes">✓ Yes</td></tr>
+            <tr><td>AAS</td><td>2 angles + non-included side</td><td class="yes">✓ Yes</td></tr>
+            <tr><td>HL</td><td>Hypotenuse + leg (right △ only)</td><td class="yes">✓ Yes</td></tr>
+            <tr><td>SSA</td><td>2 sides + non-included angle</td><td class="no">✗ Not valid</td></tr>
+            <tr><td>AAA</td><td>All 3 angles</td><td class="no">✗ Not valid (similar, not ≅)</td></tr>
+          </table>
+          <p style="font-size:11px;color:var(--muted);margin-top:8px">"Included" means between the two known sides/angles.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="blue">Reading Congruence Statements</h3>
+          <p style="font-size:12px;margin-bottom:8px">△ABC ≅ △DEF means vertices correspond in order:</p>
+          <ul class="bullets" style="font-size:12px">
+            <li>A ↔ D, B ↔ E, C ↔ F</li>
+            <li>Sides: AB ≅ DE, BC ≅ EF, AC ≅ DF</li>
+            <li>Angles: ∠A ≅ ∠D, ∠B ≅ ∠E, ∠C ≅ ∠F</li>
+            <li>Always list <strong>6 pairs</strong>: 3 sides + 3 angles</li>
+          </ul>
+          <div class="formula">Tip: the ORDER of letters tells you the correspondence. Never rearrange letters without rearranging the other triangle's letters to match.</div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="green">Triangle Types</h3>
+          <dl class="defs">
+            <dt>Equilateral</dt><dd>All 3 sides equal; all angles = 60°</dd>
+            <dt>Isosceles</dt><dd>At least 2 sides equal; base angles are equal (Base Angles Thm)</dd>
+            <dt>Scalene</dt><dd>No sides equal; no angles equal</dd>
+            <dt>Right</dt><dd>One 90° angle; hypotenuse is opposite the right angle</dd>
+            <dt>Acute</dt><dd>All angles less than 90°</dd>
+            <dt>Obtuse</dt><dd>One angle greater than 90°</dd>
+          </dl>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="red">Why SAS Works (transformation proof)</h3>
+          <p style="font-size:12px;line-height:1.6">Given △ABC and △DEF with AB = DE, ∠A = ∠D, AC = DF:</p>
+          <ol class="steps" style="font-size:12px;margin-top:6px">
+            <li>Translate △ABC so that A maps to D.</li>
+            <li>Rotate about D until ray AB aligns with ray DE. Since AB = DE, B maps exactly to E.</li>
+            <li>Now AC and DF share vertex D, and since ∠A = ∠D and AC = DF, ray AC aligns with ray DF — so C maps to F.</li>
+            <li>All three vertices match → the triangles are congruent by definition.</li>
+          </ol>
+          <div class="formula">Theorem: SAS Congruence Postulate (or SAS Theorem depending on curriculum)</div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="blue">Parallelogram Diagonal Proof</h3>
+          <p style="font-size:12px;margin-bottom:6px">Given: ABCD is a parallelogram, diagonal AC drawn. Prove △ABC ≅ △CDA.</p>
+          <table class="proof">
+            <tr><th>#</th><th>Statement</th><th>Reason</th></tr>
+            <tr><td>1</td><td>ABCD is a parallelogram</td><td>Given</td></tr>
+            <tr><td>2</td><td>AB ∥ DC, AD ∥ BC</td><td>Definition of parallelogram</td></tr>
+            <tr><td>3</td><td>∠BAC ≅ ∠DCA</td><td>Alternate Interior Angles (AB ∥ DC, transversal AC)</td></tr>
+            <tr><td>4</td><td>∠BCA ≅ ∠DAC</td><td>Alternate Interior Angles (AD ∥ BC, transversal AC)</td></tr>
+            <tr><td>5</td><td>AC ≅ CA</td><td>Reflexive Property</td></tr>
+            <tr><td>6</td><td>△ABC ≅ △CDA</td><td>ASA (steps 3, 5, 4)</td></tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3 class="green">CPCTC — How and When</h3>
+          <p style="font-size:12px;margin-bottom:6px"><strong>C</strong>orresponding <strong>P</strong>arts of <strong>C</strong>ongruent <strong>T</strong>riangles are <strong>C</strong>ongruent.</p>
+          <ul class="bullets" style="font-size:12px">
+            <li>CPCTC is a <em>conclusion</em> step, not a reason that establishes congruence.</li>
+            <li>First prove △ABC ≅ △DEF by SSS/SAS/ASA/AAS/HL.</li>
+            <li>Then use CPCTC to conclude any individual pair: AB ≅ DE, ∠C ≅ ∠F, etc.</li>
+          </ul>
+          <div class="formula">Proof structure:
+  1–4. Establish given info, shared sides, angle pairs…
+    5. △ABC ≅ △DEF   (SSS / SAS / ASA / AAS / HL)
+    6. AB ≅ DE        (CPCTC)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIMILARITY BLOCK -->
+    <div style="margin-top:20px">
+      <div class="sec-header" style="margin-bottom:14px"><h2 style="font-size:17px">Similarity</h2><div class="rule"></div></div>
+      <div class="cols">
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <h3 class="red">Triangle Similarity Criteria</h3>
+            <table class="criteria">
+              <tr><th>Name</th><th>What you need</th><th>Valid?</th></tr>
+              <tr><td>AA</td><td>2 pairs of equal angles (3rd forced by 180°)</td><td class="yes">✓ Yes — most common</td></tr>
+              <tr><td>SSS~</td><td>All 3 pairs of sides proportional</td><td class="yes">✓ Yes</td></tr>
+              <tr><td>SAS~</td><td>2 sides proportional + included angle equal</td><td class="yes">✓ Yes</td></tr>
+              <tr><td>AAA</td><td>All 3 angles equal</td><td class="yes">✓ Yes (same as AA)</td></tr>
+              <tr><td>SSA~</td><td>2 sides proportional + non-included angle</td><td class="no">✗ Not valid</td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <h3 class="blue">Congruent vs. Similar</h3>
+            <dl class="defs">
+              <dt>Congruent (≅)</dt><dd>Same shape and same size. Rigid transformation maps one onto the other.</dd>
+              <dt>Similar (~)</dt><dd>Same shape, proportional sides. Rigid + dilation maps one onto the other.</dd>
+              <dt>Scale factor k</dt><dd>Ratio of any pair of corresponding sides: AB/DE = BC/EF = CA/FD = k</dd>
+              <dt>k = 1</dt><dd>Figures are both similar AND congruent</dd>
+            </dl>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <h3 class="green">AA Similarity — worked example</h3>
+            <p style="font-size:12px;margin-bottom:6px">In △ABC and △DEF: ∠A = 50°, ∠B = 70°, ∠D = 50°, ∠E = 70°.</p>
+            <ul class="bullets" style="font-size:12px">
+              <li>∠A = ∠D and ∠B = ∠E → ∠C = ∠F = 60° (forced)</li>
+              <li>∴ △ABC ~ △DEF by AA</li>
+              <li>All corresponding sides are proportional: AB/DE = BC/EF = CA/FD</li>
+            </ul>
+            <div class="formula">Finding a missing side using proportions:
+  AB = 6, DE = 9, BC = 8 — find EF.
+  AB/DE = BC/EF  →  6/9 = 8/EF  →  EF = 12</div>
+          </div>
+          <div class="card">
+            <h3 class="red">Coordinate Similarity Check (SSS~)</h3>
+            <p style="font-size:12px;margin-bottom:6px">A(0,0), B(4,0), C(0,3) and D(0,0), E(8,0), F(0,6).</p>
+            <div class="formula">AB = 4,  BC = 5,  CA = 3
+DE = 8,  EF = 10, FD = 6
+
+AB/DE = 4/8 = ½
+BC/EF = 5/10 = ½
+CA/FD = 3/6 = ½   ← all equal
+∴ △ABC ~ △DEF, scale factor k = ½  (D is an enlargement)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ PARALLEL LINES ═══════════════ -->
+  <div class="section" id="sec-parallel">
+    <div class="sec-header"><h2>Parallel Lines &amp; Transversals</h2><div class="rule"></div></div>
+    <div class="cols">
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="red">Angle Pairs — Parallel Lines Cut by Transversal</h3>
+          <dl class="defs">
+            <dt>Corresponding angles</dt><dd>Same position at each intersection — <strong>congruent</strong>. (e.g. both top-right)</dd>
+            <dt>Alternate interior angles</dt><dd>Between the lines, on opposite sides of transversal — <strong>congruent</strong></dd>
+            <dt>Alternate exterior angles</dt><dd>Outside the lines, on opposite sides — <strong>congruent</strong></dd>
+            <dt>Co-interior angles (same-side interior / consecutive interior)</dt><dd>Between the lines, same side of transversal — <strong>supplementary (sum = 180°)</strong></dd>
+          </dl>
+          <div class="formula">Memory trick: "Co-interior = Co-operate to make 180°"</div>
+        </div>
+
+        <div class="card">
+          <h3 class="blue">Triangle Angle Sum Proof (using parallel line)</h3>
+          <p style="font-size:12px;margin-bottom:8px">Given: △ABC. Line ℓ through B, parallel to AC. Prove ∠A + ∠B + ∠C = 180°.</p>
+          <table class="proof">
+            <tr><th>#</th><th>Statement</th><th>Reason</th></tr>
+            <tr><td>1</td><td>Draw line ℓ through B, ℓ ∥ AC</td><td>Parallel Postulate</td></tr>
+            <tr><td>2</td><td>∠ABℓ₁ ≅ ∠A (where ℓ₁ is the angle on left of B on ℓ)</td><td>Alternate Interior Angles (ℓ ∥ AC)</td></tr>
+            <tr><td>3</td><td>∠CBℓ₂ ≅ ∠C (ℓ₂ is angle on right of B on ℓ)</td><td>Alternate Interior Angles (ℓ ∥ AC)</td></tr>
+            <tr><td>4</td><td>∠ABℓ₁ + ∠ABC + ∠CBℓ₂ = 180°</td><td>Angles on a straight line (linear pair)</td></tr>
+            <tr><td>5</td><td>∠A + ∠ABC + ∠C = 180°</td><td>Substitution (steps 2, 3 into step 4)</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="green">Solving for x — Parallel Lines</h3>
+          <p style="font-size:12px;margin-bottom:8px">Standard approach:</p>
+          <ol class="steps" style="font-size:12px">
+            <li>Identify the relationship between the two labeled angles (corresponding? alternate interior? co-interior?).</li>
+            <li>Set up equation: <strong>congruent</strong> → set equal. <strong>supplementary</strong> → set sum = 180.</li>
+            <li>Solve for x.</li>
+            <li>Substitute back to find each angle measure.</li>
+            <li>Find any requested related angles using the angle relationships above.</li>
+          </ol>
+          <div class="formula">Example: ∠1 = 3x+15, ∠5 = 5x−9 (corresponding)
+→ 3x+15 = 5x−9
+→ 24 = 2x → x = 12
+→ ∠1 = 3(12)+15 = 51°
+→ Co-interior to ∠1: 180−51 = 129°</div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="blue">Converses — Proving Lines Parallel</h3>
+          <dl class="defs">
+            <dt>Converse — Corresponding Angles</dt><dd>If corresponding angles are ≅ → lines are ∥</dd>
+            <dt>Converse — Alt. Interior Angles</dt><dd>If alternate interior angles are ≅ → lines are ∥</dd>
+            <dt>Converse — Co-interior Angles</dt><dd>If co-interior angles sum to 180° → lines are ∥</dd>
+          </dl>
+          <div class="formula">Use converses when asked: "Are the lines parallel?"
+Set up the equation and see if the result is consistent.</div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="green">Polygon Interior Angle Sums</h3>
+          <div class="formula">Sum of interior angles = (n − 2) × 180°
+Each angle of a regular n-gon = (n−2)×180° ÷ n
+Sum of exterior angles (any convex polygon) = 360°
+Each exterior angle of regular n-gon = 360° ÷ n</div>
+          <dl class="defs" style="margin-top:8px">
+            <dt>Triangle (n=3)</dt><dd>180°</dd>
+            <dt>Quadrilateral (n=4)</dt><dd>360°</dd>
+            <dt>Pentagon (n=5)</dt><dd>540°</dd>
+            <dt>Hexagon (n=6)</dt><dd>720°</dd>
+            <dt>Octagon (n=8)</dt><dd>1080° → each angle = 135°</dd>
+          </dl>
+        </div>
+
+        <div class="card">
+          <h3 class="red">Vertical Angles Proof (fill-in-blank type)</h3>
+          <p style="font-size:12px;margin-bottom:8px">Given: lines m and n intersect at P. ∠1 and ∠3 are vertical angles. Prove ∠1 ≅ ∠3.</p>
+          <table class="proof">
+            <tr><th>#</th><th>Statement</th><th>Reason</th></tr>
+            <tr><td>1</td><td>Lines m and n intersect at P</td><td>Given</td></tr>
+            <tr><td>2</td><td>m∠1 + m∠2 = 180°</td><td>Linear Pair Postulate</td></tr>
+            <tr><td>3</td><td>m∠2 + m∠3 = 180°</td><td>Linear Pair Postulate</td></tr>
+            <tr><td>4</td><td>m∠1 + m∠2 = m∠2 + m∠3</td><td>Transitive Property (both = 180°)</td></tr>
+            <tr><td>5</td><td>m∠1 = m∠3</td><td>Subtraction Property of Equality</td></tr>
+            <tr><td>6</td><td>∠1 ≅ ∠3</td><td>Definition of congruence</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ CIRCLES ═══════════════ -->
+  <div class="section" id="sec-circles">
+    <div class="sec-header"><h2>Circles &amp; Symmetry</h2><div class="rule"></div></div>
+    <div class="cols">
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="red">Key Definitions</h3>
+          <dl class="defs">
+            <dt>Circle</dt><dd>Set of all points equidistant from a fixed center O</dd>
+            <dt>Radius (r)</dt><dd>Segment from center to circle; all radii equal</dd>
+            <dt>Diameter (d)</dt><dd>Chord through center; d = 2r; longest chord</dd>
+            <dt>Chord</dt><dd>Segment with both endpoints on the circle</dd>
+            <dt>Arc</dt><dd>Part of a circle between two points; measured in degrees</dd>
+            <dt>Central angle</dt><dd>Vertex at center; its degree measure equals its intercepted arc</dd>
+            <dt>Inscribed angle</dt><dd>Vertex on the circle; equals ½ × intercepted arc</dd>
+            <dt>Tangent</dt><dd>Line touching circle at exactly one point; ⊥ to radius at that point</dd>
+            <dt>Secant</dt><dd>Line intersecting circle at two points</dd>
+            <dt>Perp. bisector of a chord</dt><dd>Always passes through center O</dd>
+          </dl>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="green">Arc Length &amp; Sector Area</h3>
+          <div class="formula">Arc length  = (θ / 360°) × 2πr
+Sector area = (θ / 360°) × πr²
+  where θ = central angle in degrees
+
+Example: r = 6, θ = 90°
+  Arc length  = (90/360) × 2π(6) = 3π ≈ 9.42
+  Sector area = (90/360) × π(36) = 9π ≈ 28.27</div>
+        </div>
+        <div class="card">
+          <h3 class="blue">Inscribed Angle Theorem</h3>
+          <div class="circle-fact"><strong>Rule:</strong> An inscribed angle = ½ × its intercepted arc. Central angle on same arc = 2 × inscribed angle.</div>
+          <div class="circle-fact"><strong>Same arc corollary:</strong> All inscribed angles that intercept the same arc are congruent.</div>
+          <div class="circle-fact"><strong>Semicircle corollary:</strong> An inscribed angle that intercepts a semicircle (diameter as chord) = 90°. Use this to prove right angles in circle proofs.</div>
+          <div class="formula">Central angle = 80°  →  Inscribed angle = 40°
+Both intercept the same arc.</div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="blue">Perpendicular Bisector of Chord → Center</h3>
+          <div class="circle-fact"><strong>Argument:</strong> A and B are on the circle, so OA = OB = r (all radii equal). O is equidistant from A and B. By the Perpendicular Bisector Theorem, any point equidistant from two points lies on their perpendicular bisector. Therefore O lies on the perp. bisector of AB.</div>
+          <div class="circle-fact"><strong>Reflection:</strong> A reflection across the perp. bisector of AB swaps A ↔ B. Since the center O lies on this line, O maps to itself. The circle maps to itself. So the reflection is a symmetry of the circle.</div>
+        </div>
+        <div class="card">
+          <h3 class="green">Reflection across Perp. Bisector of AB</h3>
+          <ul class="bullets" style="font-size:12px">
+            <li>A maps to <strong>B</strong></li>
+            <li>B maps to <strong>A</strong></li>
+            <li>The center O maps to <strong>itself</strong> (O is on the line of reflection)</li>
+            <li>The circle maps to <strong>itself</strong> (every point on circle stays at distance r from O)</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 class="red">Lines of Symmetry of a Circle</h3>
+          <div class="circle-fact"><strong>How many?</strong> Infinitely many. Every diameter is a line of symmetry.</div>
+          <div class="circle-fact"><strong>Why?</strong> A reflection is a symmetry if the figure maps onto itself. For any diameter, reflecting the circle across that diameter maps every point at distance r from O to another point at distance r from O (since O is on the line of reflection). Therefore every diameter is a line of symmetry.</div>
+          <div class="circle-fact"><strong>Definition of reflection:</strong> A reflection across line ℓ maps each point P to a point P' such that ℓ is the perpendicular bisector of PP'. The figure is symmetric if every image point is also in the figure.</div>
+        </div>
+        <div class="card">
+          <h3 class="blue">Regular Hexagon Inscribed in Circle</h3>
+          <dl class="defs">
+            <dt>Lines of symmetry of circle</dt><dd>Infinitely many (every diameter)</dd>
+            <dt>Lines of symmetry of regular hexagon</dt><dd>6 total: 3 through opposite vertices, 3 through midpoints of opposite sides</dd>
+            <dt>Shared lines of symmetry</dt><dd><strong>6</strong> — all 6 hexagon lines of symmetry are also diameters of the circle, so they are all lines of symmetry of both figures</dd>
+          </dl>
+          <div class="formula">A regular hexagon has rotational symmetry of 60°, matching the circle's. All 6 of its reflection axes pass through the center, making them diameters.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ Q & A ═══════════════ -->
+  <div class="section" id="sec-qa">
+    <div class="sec-header"><h2>Practice Q &amp; A</h2><div class="rule"></div></div>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:18px">Click any question to reveal the answer.</p>
+
+    <!-- CONSTRUCTIONS -->
+    <p style="font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:8px">Constructions</p>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q1</span>Describe the steps to construct the perpendicular bisector of segment AB and mark the midpoint.</span><span class="arrow">▼</span></div>
+      <div class="qa-a">1. Open compass to more than half AB. 2. Arc from A above and below. 3. Same width, arc from B — mark intersections P and Q. 4. Draw line PQ. 5. Mark the crossing point M — this is the midpoint. Mark equal tick marks on AM and MB and a right-angle symbol at M.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q2</span>How do you construct an equilateral triangle on segment AB?</span><span class="arrow">▼</span></div>
+      <div class="qa-a">Set compass width to AB. Arc from A, arc from B (same width) — intersection is C. Draw AC and BC. All sides equal AB, so the triangle is equilateral by definition.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q3</span>Why must the perpendicular bisector of any chord pass through the center of the circle?</span><span class="arrow">▼</span></div>
+      <div class="qa-a">By the definition of a circle, every point on the circle is the same distance (radius r) from the center O. So OA = OB = r for endpoints A and B of the chord. Since O is equidistant from A and B, the Perpendicular Bisector Theorem tells us O must lie on the perpendicular bisector of AB.</div>
+    </div>
+
+    <!-- TRANSFORMATIONS -->
+    <p style="font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin:16px 0 8px">Transformations</p>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q4</span>What three things must you state when describing a rotation precisely?</span><span class="arrow">▼</span></div>
+      <div class="qa-a">1. The center of rotation (a specific point). 2. The angle of rotation (in degrees). 3. The direction (clockwise or counterclockwise).</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q5</span>Apply the rule (x, y) → (−y, x) to point A(4, −1). What transformation is this? Verify by applying it four times.</span><span class="arrow">▼</span></div>
+      <div class="qa-a">This is a 90° CCW rotation about the origin. A(4, −1) → A′(1, 4) → A″(−4, 1) → A‴(−1, −4) → A(4, −1). Applying it four times returns to the original point, confirming it is a 90° rotation (4 × 90° = 360°).</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q6</span>Rotate P(2, 5) by 90° CCW about center C(1, 3). Show all three steps.</span><span class="arrow">▼</span></div>
+      <div class="qa-a">Step 1 — Translate so C is at origin: P − C = (2−1, 5−3) = (1, 2).<br>Step 2 — Apply 90° CCW rule (x,y) → (−y, x): (1, 2) → (−2, 1).<br>Step 3 — Translate back: (−2+1, 1+3) = P′(−1, 4).</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q7</span>Point B(5, 3) is reflected across the line x = 2. Find B′.</span><span class="arrow">▼</span></div>
+      <div class="qa-a">Rule for reflection across x = a: (x, y) → (2a − x, y). Here a = 2, so B′ = (2·2 − 5, 3) = (−1, 3). Check: midpoint of BB′ is ((5+(−1))/2, 3) = (2, 3), which lies on x = 2 ✓.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q8</span>M is the midpoint of AC and BD. What transformation takes △AMB to △CMD? Describe it precisely and explain why it proves congruence.</span><span class="arrow">▼</span></div>
+      <div class="qa-a">A 180° rotation about point M. Since M is the midpoint of AC, M is the midpoint of segment AM extended to C — so A maps to C. Since M is the midpoint of BD, B maps to D. The rotation maps △AMB exactly onto △CMD. Because rotations are rigid transformations (they preserve distance and angle measure), the image is congruent to the pre-image: △AMB ≅ △CMD.</div>
+    </div>
+
+    <!-- PROOFS -->
+    <p style="font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin:16px 0 8px">Proofs</p>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q9</span>Fill in the blanks: Lines m and n intersect at P. ∠1 and ∠3 are vertical angles. Prove ∠1 ≅ ∠3.<br>Step 2: m∠1 + m∠2 = 180° — reason: ______. Step 4: m∠1 + m∠2 = m∠2 + m∠3 — reason: ______. Step 5: m∠1 = m∠3 — reason: ______.</span><span class="arrow">▼</span></div>
+      <div class="qa-a">Step 2: <em>Linear Pair Postulate</em> (∠1 and ∠2 form a straight line). Step 4: <em>Transitive Property of Equality</em> (both expressions equal 180°, from steps 2 and 3). Step 5: <em>Subtraction Property of Equality</em> (subtract m∠2 from both sides).</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q10</span>Prove that the sum of angles in a triangle equals 180°.</span><span class="arrow">▼</span></div>
+      <div class="qa-a">
+        Draw line ℓ through B parallel to AC (Parallel Postulate). The three angles along ℓ at point B are: ∠1 (alternate interior to ∠A), ∠B itself, and ∠2 (alternate interior to ∠C). These three angles form a straight line, so ∠1 + ∠B + ∠2 = 180°. By Alternate Interior Angles Theorem (ℓ ∥ AC), ∠1 = ∠A and ∠2 = ∠C. Substituting: ∠A + ∠B + ∠C = 180°.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q11</span>Given ABCD is a parallelogram and diagonal AC is drawn, prove △ABC ≅ △CDA. Write the full two-column proof.</span><span class="arrow">▼</span></div>
+      <div class="qa-a">
+        <table class="proof">
+          <tr><th>#</th><th>Statement</th><th>Reason</th></tr>
+          <tr><td>1</td><td>ABCD is a parallelogram, AC is drawn</td><td>Given</td></tr>
+          <tr><td>2</td><td>AB ∥ DC and AD ∥ BC</td><td>Definition of parallelogram</td></tr>
+          <tr><td>3</td><td>∠BAC ≅ ∠DCA</td><td>Alternate Interior Angles Thm (AB ∥ DC, transversal AC)</td></tr>
+          <tr><td>4</td><td>∠BCA ≅ ∠DAC</td><td>Alternate Interior Angles Thm (AD ∥ BC, transversal AC)</td></tr>
+          <tr><td>5</td><td>AC ≅ CA</td><td>Reflexive Property</td></tr>
+          <tr><td>6</td><td>△ABC ≅ △CDA</td><td>ASA (∠BAC, AC, ∠BCA correspond to ∠DCA, CA, ∠DAC)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- CONGRUENCE -->
+    <p style="font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin:16px 0 8px">Congruence</p>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q12</span>△ABC ≅ △DEF. List all 6 pairs of corresponding congruent parts.</span><span class="arrow">▼</span></div>
+      <div class="qa-a">Sides: AB ≅ DE, BC ≅ EF, AC ≅ DF. Angles: ∠A ≅ ∠D, ∠B ≅ ∠E, ∠C ≅ ∠F. (Correspondence is determined by the order of letters in the congruence statement.)</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q13</span>Why is SSA not a valid congruence criterion?</span><span class="arrow">▼</span></div>
+      <div class="qa-a">With two sides and a non-included angle, two different triangles can be constructed that satisfy the same conditions (the "ambiguous case"). Because the angle is not between the two sides, the triangle isn't uniquely determined — so SSA doesn't guarantee congruence.</div>
+    </div>
+
+    <!-- PARALLEL LINES -->
+    <p style="font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin:16px 0 8px">Parallel Lines</p>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q14</span>Two parallel lines p and q are cut by transversal t. ∠1 = 3x+15° and ∠5 = 5x−9° (corresponding angles). Find x, m∠1, and the co-interior angle to ∠1.</span><span class="arrow">▼</span></div>
+      <div class="qa-a">Corresponding angles are congruent, so: 3x + 15 = 5x − 9 → 24 = 2x → x = 12. m∠1 = 3(12) + 15 = 51°. Co-interior (same-side interior) angles are supplementary: 180° − 51° = 129°.</div>
+    </div>
+
+    <!-- POLYGON ANGLES -->
+    <p style="font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin:16px 0 8px">Polygon Angles &amp; Similarity</p>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q15</span>A regular polygon has interior angles of 135°. How many sides does it have?</span><span class="arrow">▼</span></div>
+      <div class="qa-a">Each interior angle = (n−2)×180° ÷ n = 135°. Solve: (n−2)×180 = 135n → 180n − 360 = 135n → 45n = 360 → n = 8. It is a regular octagon. Check: (8−2)×180÷8 = 6×180÷8 = 1080÷8 = 135° ✓.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q16</span>△ABC ~ △DEF with AB = 6, BC = 9, and DE = 10. Find EF and the scale factor.</span><span class="arrow">▼</span></div>
+      <div class="qa-a">Scale factor k = DE/AB = 10/6 = 5/3. EF corresponds to BC, so EF = BC × k = 9 × 5/3 = 15. Or set up the proportion: AB/DE = BC/EF → 6/10 = 9/EF → EF = 15.</div>
+    </div>
+
+    <!-- CIRCLES -->
+    <p style="font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin:16px 0 8px">Circles &amp; Symmetry</p>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q17</span>A circle has radius 6 and a central angle of 120°. Find the arc length and sector area.</span><span class="arrow">▼</span></div>
+      <div class="qa-a">Arc length = (120/360) × 2π(6) = (1/3) × 12π = 4π ≈ 12.57. Sector area = (120/360) × π(6²) = (1/3) × 36π = 12π ≈ 37.70.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q18</span>A reflection across the perpendicular bisector of chord AB maps A to ___ and B to ___. Explain why.</span><span class="arrow">▼</span></div>
+      <div class="qa-a">A maps to B, and B maps to A. By definition, a reflection across a line maps each point to its mirror image on the other side. The perpendicular bisector of AB is equidistant from A and B, so A and B are each other's reflections across this line.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)"><span><span class="qa-num">Q19</span>How many lines of symmetry does a circle have? How many does a regular hexagon inscribed in that circle share with it?</span><span class="arrow">▼</span></div>
+      <div class="qa-a">A circle has infinitely many lines of symmetry — every diameter qualifies. A regular hexagon has exactly 6 lines of symmetry (3 through opposite vertices, 3 through midpoints of opposite sides). All 6 pass through the center of the circumscribed circle and are therefore also diameters. So the hexagon and circle share exactly 6 lines of symmetry.</div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggle(el) {
+  const ans = el.nextElementSibling;
+  const open = ans.classList.contains('open');
+  ans.classList.toggle('open', !open);
+  el.classList.toggle('open', !open);
+}
+</script>
+</body>
+</html>
