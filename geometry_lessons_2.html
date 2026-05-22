@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometry Lessons — Parabolas, Circles & Angles</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #ffffff; --bg2: #f6f5f1; --bg3: #eeede9;
+    --text: #1a1a18; --text2: #5f5e5a; --text3: #888780;
+    --border: rgba(0,0,0,0.1); --border2: rgba(0,0,0,0.18);
+    --blue: #378ADD; --blue-bg: #E6F1FB; --blue-text: #0C447C;
+    --teal: #1D9E75; --teal-bg: #E1F5EE; --teal-text: #085041;
+    --coral: #D85A30; --coral-bg: #FAECE7; --coral-text: #712B13;
+    --purple: #7F77DD; --purple-bg: #EEEDFE; --purple-text: #3C3489;
+    --amber-bg: #FAEEDA; --amber-text: #633806; --amber-border: rgba(186,117,23,0.3);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a; --bg2: #252523; --bg3: #2e2e2b;
+      --text: #f0efe9; --text2: #a8a79f; --text3: #6e6d68;
+      --border: rgba(255,255,255,0.1); --border2: rgba(255,255,255,0.18);
+      --blue-bg: #0c2d4a; --blue-text: #85B7EB;
+      --teal-bg: #052e20; --teal-text: #5DCAA5;
+      --coral-bg: #3a1a0c; --coral-text: #F0997B;
+      --purple-bg: #1e1b4a; --purple-text: #AFA9EC;
+      --amber-bg: #2e1f06; --amber-text: #FAC775; --amber-border: rgba(239,159,39,0.25);
+    }
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg3); color: var(--text); line-height: 1.6; min-height: 100vh; }
+  header { background: var(--bg); border-bottom: 0.5px solid var(--border); padding: 1.25rem 2rem; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  header h1 { font-size: 18px; font-weight: 500; }
+  header span { font-size: 13px; color: var(--text3); }
+  .tab-bar { background: var(--bg); border-bottom: 0.5px solid var(--border); display: flex; padding: 0 1.5rem; position: sticky; top: 0; z-index: 10; overflow-x: auto; }
+  .tab { padding: 12px 16px; font-size: 13px; color: var(--text2); cursor: pointer; border: none; background: none; border-bottom: 2px solid transparent; margin-bottom: -0.5px; transition: color 0.15s; font-family: inherit; white-space: nowrap; }
+  .tab.active { color: var(--text); border-bottom-color: var(--text); font-weight: 500; }
+  .tab:hover:not(.active) { color: var(--text); }
+  .panel { display: none; max-width: 860px; margin: 0 auto; padding: 2rem; }
+  .panel.active { display: block; }
+  .objective { background: var(--bg); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; border-left: 3px solid var(--blue); }
+  .objective .tag { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--text3); margin-bottom: 6px; }
+  .objective p { font-size: 15px; line-height: 1.65; }
+  .section { margin-bottom: 2rem; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--text3); margin-bottom: 12px; }
+  .def-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .def-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; }
+  .def-card .term { font-size: 11px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--blue-text); margin-bottom: 4px; }
+  .def-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .def-card p { font-size: 13px; color: var(--text2); line-height: 1.55; }
+  .def-card .formal { font-family: 'Courier New', monospace; font-size: 12px; background: var(--bg2); padding: 6px 8px; border-radius: 4px; margin-top: 8px; line-height: 1.6; white-space: pre-wrap; }
+  .vocab-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+  .vocab-item { background: var(--bg); border: 0.5px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+  .vocab-item .vterm { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+  .vocab-item .vdef { font-size: 12.5px; color: var(--text2); line-height: 1.55; }
+  .example-block { background: var(--bg); border: 0.5px solid var(--border); border-radius: 10px; padding: 1.1rem 1.25rem; margin-bottom: 10px; }
+  .example-label { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--text3); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .math { font-family: 'Courier New', monospace; font-size: 13.5px; background: var(--bg2); padding: 10px 14px; border-radius: 6px; margin: 8px 0; line-height: 1.8; white-space: pre-wrap; }
+  .explain { font-size: 13px; color: var(--text2); line-height: 1.6; margin-top: 8px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 500; }
+  .badge-blue { background: var(--blue-bg); color: var(--blue-text); }
+  .badge-teal { background: var(--teal-bg); color: var(--teal-text); }
+  .badge-purple { background: var(--purple-bg); color: var(--purple-text); }
+  .warn { background: var(--amber-bg); border: 0.5px solid var(--amber-border); border-radius: 6px; padding: 10px 14px; margin-bottom: 8px; }
+  .warn .wlbl { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--amber-text); margin-bottom: 4px; }
+  .warn p { font-size: 13px; line-height: 1.5; }
+  code { font-family: 'Courier New', monospace; font-size: 12.5px; background: var(--bg2); padding: 1px 5px; border-radius: 4px; }
+  .demo-box { background: var(--bg); border: 0.5px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 12px; }
+  canvas { display: block; }
+  .demo-controls { padding: 10px 14px; border-top: 0.5px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--bg2); }
+  .demo-controls label { font-size: 13px; color: var(--text2); }
+  select, input[type=range] { font-size: 13px; font-family: inherit; background: var(--bg); color: var(--text); border: 0.5px solid var(--border2); border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+  input[type=range] { padding: 0; cursor: pointer; accent-color: var(--blue); }
+  .ctrl-grp { display: flex; align-items: center; gap: 6px; }
+  .ctrl-grp span { font-size: 13px; font-weight: 500; min-width: 28px; }
+  .info-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .info-card { background: var(--bg2); border-radius: 6px; padding: 10px 14px; }
+  .info-card .ilbl { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--text3); margin-bottom: 5px; }
+  .info-card .notation { font-family: 'Courier New', monospace; font-size: 13px; margin-bottom: 4px; }
+  .info-card .idesc { font-size: 12px; color: var(--text2); line-height: 1.5; margin-top: 4px; }
+  .proof-step { background: var(--bg); border: 0.5px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; display: flex; gap: 14px; align-items: flex-start; }
+  .proof-step .pnum { min-width: 28px; height: 28px; border-radius: 50%; background: var(--blue-bg); color: var(--blue-text); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; flex-shrink: 0; margin-top: 1px; }
+  .proof-step .pstat { font-size: 13.5px; font-weight: 500; margin-bottom: 3px; }
+  .proof-step .preason { font-size: 12px; color: var(--text2); }
+  button.step-btn { padding: 6px 16px; border: 0.5px solid var(--border2); background: var(--bg); color: var(--text); border-radius: 6px; cursor: pointer; font-size: 13px; font-family: inherit; }
+  button.step-btn:disabled { opacity: 0.4; cursor: default; }
+  @media (max-width: 600px) { .info-row { grid-template-columns: 1fr; } header, .panel { padding: 1rem; } .tab { padding: 10px 12px; font-size: 12px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Geometry — Conics &amp; Circle Theorems</h1>
+  <span>Parabolas · Inscribed Angles · Tangent Lines · Inscribed Quadrilaterals</span>
+</header>
+<nav class="tab-bar">
+  <button class="tab active" onclick="switchTab(0)">1 · Parabolas</button>
+  <button class="tab" onclick="switchTab(1)">2 · Inscribed Angles</button>
+  <button class="tab" onclick="switchTab(2)">3 · Tangent Lines</button>
+  <button class="tab" onclick="switchTab(3)">4 · Inscribed Quadrilaterals</button>
+</nav>
+
+<!-- ======== PANEL 1: PARABOLAS ======== -->
+<div class="panel active" id="p0">
+  <div class="objective">
+    <div class="tag">Learning objective</div>
+    <p>I can derive an equation for a parabola in the coordinate plane given a focus and a directrix — connecting the distance definition to equations and graphs.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Key vocabulary</div>
+    <div class="vocab-row">
+      <div class="vocab-item"><div class="vterm">Parabola</div><div class="vdef">The set of all points in a plane that are equidistant from a fixed point (the focus) and a fixed line (the directrix). This equidistance condition is the definition — the equation and graph both follow from it.</div></div>
+      <div class="vocab-item"><div class="vterm">Focus</div><div class="vdef">The fixed point inside the parabola. Every point on the parabola is exactly as far from the focus as it is from the directrix. The parabola "wraps around" the focus.</div></div>
+      <div class="vocab-item"><div class="vterm">Directrix</div><div class="vdef">The fixed line outside the parabola. It is always on the opposite side of the vertex from the focus. The directrix never intersects the parabola.</div></div>
+      <div class="vocab-item"><div class="vterm">Vertex</div><div class="vdef">The point on the parabola closest to both the focus and the directrix. It lies exactly halfway between them. If the vertex is at (h, k), then the focus is at distance p above/below/left/right of it, and the directrix is at distance p in the opposite direction.</div></div>
+      <div class="vocab-item"><div class="vterm">Parameter p</div><div class="vdef">The signed distance from the vertex to the focus (also from the vertex to the directrix). p > 0 means the parabola opens upward (or rightward); p < 0 means it opens downward (or leftward). Larger |p| means a wider parabola.</div></div>
+      <div class="vocab-item"><div class="vterm">Axis of symmetry</div><div class="vdef">The line through the focus and vertex that is perpendicular to the directrix. The parabola is a mirror image across this line. For a vertical parabola with vertex (h, k): the axis is x = h.</div></div>
+      <div class="vocab-item"><div class="vterm">Latus rectum</div><div class="vdef">The chord through the focus parallel to the directrix. Its length is |4p|. This chord tells you how "wide" the parabola is at the level of the focus — useful for sketching.</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Definitions — two orientations</div>
+    <div class="def-grid">
+      <div class="def-card">
+        <div class="term">Vertical parabola</div>
+        <h3>Opens up or down</h3>
+        <p>The squared variable is x. The axis of symmetry is vertical (x = h). The focus is directly above or below the vertex, and the directrix is a horizontal line.</p>
+        <div class="formal">Vertex (h, k), parameter p:
+  (x − h)² = 4p(y − k)
+
+Focus: (h, k + p)
+Directrix: y = k − p
+Opens up if p > 0
+Opens down if p < 0</div>
+      </div>
+      <div class="def-card">
+        <div class="term">Horizontal parabola</div>
+        <h3>Opens left or right</h3>
+        <p>The squared variable is y. The axis of symmetry is horizontal (y = k). The focus is directly left or right of the vertex, and the directrix is a vertical line.</p>
+        <div class="formal">Vertex (h, k), parameter p:
+  (y − k)² = 4p(x − h)
+
+Focus: (h + p, k)
+Directrix: x = h − p
+Opens right if p > 0
+Opens left if p < 0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Derivation — definition to equation</div>
+    <div class="example-block">
+      <div class="example-label">Vertical parabola, vertex at origin</div>
+      <div class="explain" style="margin-bottom:10px;">Place the vertex at the origin with focus F = (0, p) and directrix y = −p. For any point P = (x, y) on the parabola, the distance to the focus equals the distance to the directrix.</div>
+      <div class="math">Distance to focus:    √(x² + (y − p)²)
+Distance to directrix: |y − (−p)| = |y + p|
+
+Set equal (definition of parabola):
+  √(x² + (y−p)²)  =  |y + p|
+
+Square both sides:
+  x² + (y−p)²  =  (y+p)²
+  x² + y² − 2py + p²  =  y² + 2py + p²
+
+The y² and p² terms cancel:
+  x² = 4py
+
+This is standard form for a vertical parabola at the origin.</div>
+      <div class="explain">The y² cancellation is the algebraic payoff of the equidistance definition. Students who derive this cancellation remember why the equation takes the form it does.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Interactive demo</div>
+    <div class="demo-box">
+      <canvas id="pc" width="640" height="300"></canvas>
+      <div class="demo-controls">
+        <div class="ctrl-grp"><label>p (focus distance):</label><input type="range" id="pp" min="-4" max="4" value="2" step="1" style="width:100px;"><span id="ppv">2</span></div>
+        <div class="ctrl-grp"><label>Vertex h:</label><input type="range" id="ph" min="-4" max="4" value="0" step="1" style="width:80px;"><span id="phv">0</span></div>
+        <div class="ctrl-grp"><label>Vertex k:</label><input type="range" id="pk" min="-4" max="4" value="0" step="1" style="width:80px;"><span id="pkv">0</span></div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-card">
+        <div class="ilbl">Equation</div>
+        <div class="notation" id="par-eq"></div>
+        <div class="idesc" id="par-desc"></div>
+      </div>
+      <div class="info-card">
+        <div class="ilbl">Key values</div>
+        <div id="par-vals" style="font-size:13px;line-height:1.8;font-family:'Courier New',monospace;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Clarifying examples</div>
+    <div class="example-block">
+      <div class="example-label">Reading p from the equation</div>
+      <div class="math">Given: x² = 12y
+Match to x² = 4py:
+  4p = 12  →  p = 3
+
+Focus:    (0, 3)
+Directrix: y = −3
+Vertex:   (0, 0)</div>
+      <div class="explain">Always isolate the form x² = 4py first, then identify the coefficient of y as 4p, then divide by 4 to find p. The coefficient is 4p — not p, not 2p. Students who set the coefficient equal to p² or p² directly get the wrong answer.</div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">Vertex not at the origin</div>
+      <div class="math">Vertex: (2, −1),  Focus: (2, 2)
+p = distance from vertex to focus = 2 − (−1) = 3
+
+Equation: (x − 2)² = 4(3)(y − (−1))
+          (x − 2)² = 12(y + 1)</div>
+      <div class="explain">When the vertex is at (h, k), replace x with (x − h) and y with (y − k) in the standard form. The focus is at (h, k + p) for vertical parabolas — confirm p by computing the distance from vertex to focus directly.</div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">Negative p — parabola opens downward</div>
+      <div class="math">x² = −8y   →   4p = −8   →   p = −2
+
+Vertex: (0, 0)
+Focus:    (0, −2)   ← below the vertex
+Directrix: y = 2    ← above the vertex</div>
+      <div class="explain">When p < 0, the focus moves to the opposite side of the vertex. The directrix moves to the same side as the opening — above the vertex when the parabola opens downward. The sign of p tells you both the direction of opening and the location of the focus.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Common misconceptions</div>
+    <div class="warn"><div class="wlbl">Confusing p with the leading coefficient</div><p>"In x² = 12y, p = 12." The parameter is p = 12/4 = 3. The coefficient in x² = 4py is 4p, not p. Always divide the coefficient by 4 to find p.</p></div>
+    <div class="warn"><div class="wlbl">Forgetting the directrix flips with p</div><p>"A negative p just flips the parabola." It also flips the positions of the focus and directrix. When p < 0, the focus is on the opposite side of the vertex from where you'd expect, and the directrix is on the side the parabola opens away from.</p></div>
+    <div class="warn"><div class="wlbl">Thinking the directrix intersects the parabola</div><p>The focus is inside the parabola; the directrix is outside — they are always on opposite sides of the vertex. The directrix never touches the parabola.</p></div>
+  </div>
+</div>
+
+<!-- ======== PANEL 2: INSCRIBED ANGLES ======== -->
+<div class="panel" id="p1">
+  <div class="objective">
+    <div class="tag">Learning objective</div>
+    <p>I know that an inscribed angle is half the measure of the central angle that intercepts the same arc — and I can apply this in problems involving lines, angles, and curves.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Key vocabulary</div>
+    <div class="vocab-row">
+      <div class="vocab-item"><div class="vterm">Arc</div><div class="vdef">A connected portion of a circle. A minor arc is less than a semicircle (less than 180°). A major arc is more than a semicircle (more than 180°). Arc measure is expressed in degrees and equals the central angle that intercepts it.</div></div>
+      <div class="vocab-item"><div class="vterm">Central angle</div><div class="vdef">An angle whose vertex is at the center of the circle. Its two sides are radii. The measure of a central angle equals the measure of the arc it intercepts. If central angle = 70°, the intercepted arc = 70°.</div></div>
+      <div class="vocab-item"><div class="vterm">Inscribed angle</div><div class="vdef">An angle whose vertex is on the circle and whose two sides are chords of the circle. The intercepted arc is the arc that lies in the interior of the angle — on the opposite side of the circle from the vertex.</div></div>
+      <div class="vocab-item"><div class="vterm">Intercepted arc</div><div class="vdef">The arc that lies inside an angle (central or inscribed). For an inscribed angle, the intercepted arc is the arc between the two points where the angle's sides meet the circle — the arc the angle "looks at."</div></div>
+      <div class="vocab-item"><div class="vterm">Inscribed angle theorem</div><div class="vdef">The measure of an inscribed angle is exactly half the measure of the central angle that intercepts the same arc. Equivalently: inscribed angle = ½ × intercepted arc.</div></div>
+      <div class="vocab-item"><div class="vterm">Thales' theorem</div><div class="vdef">A special case of the inscribed angle theorem: any inscribed angle that intercepts a semicircle (diameter) equals 90°. If a triangle is inscribed in a circle with one side as the diameter, the angle opposite that side is always 90°.</div></div>
+      <div class="vocab-item"><div class="vterm">Chord</div><div class="vdef">A line segment with both endpoints on the circle. The sides of an inscribed angle are chords. A diameter is the longest chord — it passes through the center.</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Why the inscribed angle is half — proof sketch</div>
+    <div class="example-block">
+      <div class="example-label">Case 1 — center lies on one side of the inscribed angle</div>
+      <div class="math">Let ∠BAC be an inscribed angle with center O on side AC.
+Draw radius OB. Since OA = OB = r, triangle OAB is isosceles.
+Therefore ∠OAB = ∠OBA = α (base angles of isosceles triangle).
+
+By the Exterior Angle Theorem on △OAB:
+  ∠BOC = ∠OAB + ∠OBA = α + α = 2α
+
+So: central angle ∠BOC = 2 × inscribed angle ∠BAC.
+Equivalently: inscribed angle = ½ × central angle.</div>
+      <div class="explain">Cases 2 (center inside the angle) and 3 (center outside the angle) are both proved by writing them as sums or differences of two Case 1 instances. The isosceles triangle formed by two radii is the key building block in all three cases.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Interactive demo</div>
+    <div class="demo-box">
+      <canvas id="iac" width="640" height="300"></canvas>
+      <div class="demo-controls">
+        <div class="ctrl-grp"><label>Vertex position:</label><input type="range" id="ia-angle" min="0" max="355" value="60" step="5" style="width:120px;"><span id="ia-anglev">60°</span></div>
+        <div class="ctrl-grp"><label>Arc span (intercepted):</label><input type="range" id="ia-arc" min="10" max="340" value="80" step="5" style="width:120px;"><span id="ia-arcv">80°</span></div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-card">
+        <div class="ilbl">Measurements</div>
+        <div id="ia-vals" style="font-size:13px;line-height:1.9;font-family:'Courier New',monospace;"></div>
+      </div>
+      <div class="info-card">
+        <div class="ilbl">The relationship</div>
+        <div id="ia-rel" style="font-size:13px;line-height:1.7;color:var(--text2);"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Clarifying examples</div>
+    <div class="example-block">
+      <div class="example-label">Find the inscribed angle</div>
+      <div class="math">Arc BC = 110°
+Central angle ∠BOC = 110°   (arc = central angle)
+Inscribed angle ∠BAC = 110° / 2 = 55°</div>
+      <div class="explain">The arc and the central angle that intercepts it always have the same measure — they are defined to be equal. The inscribed angle is exactly half of both.</div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">Thales' theorem — inscribed angle in a semicircle</div>
+      <div class="math">BC is a diameter  →  arc BC = 180°
+Central angle ∠BOC = 180°
+Inscribed angle ∠BAC = 180° / 2 = 90°
+
+Any angle inscribed in a semicircle is 90°.</div>
+      <div class="explain">This is one of the most elegant results in plane geometry, and it's a direct corollary of the inscribed angle theorem. The converse is also true: if a right angle is inscribed in a circle, its hypotenuse must be a diameter.</div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">Two inscribed angles intercepting the same arc</div>
+      <div class="math">∠BAC and ∠BDC both intercept arc BC.
+Both equal ½ × arc BC.
+Therefore: ∠BAC = ∠BDC — regardless of where
+A and D are on the major arc.</div>
+      <div class="explain">Any number of inscribed angles that intercept the same arc are all equal to each other. Move the vertex anywhere along the major arc and the angle stays the same. This is a powerful corollary and consistently surprises students when first seen.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Common misconceptions</div>
+    <div class="warn"><div class="wlbl">Inscribed angle equals the arc</div><p>"Inscribed angle ∠BAC = arc BC." It equals half the arc. Only the central angle equals the arc. Contrast both in the same diagram every time this comes up.</p></div>
+    <div class="warn"><div class="wlbl">Moving the vertex changes the angle</div><p>"If I slide the vertex around the circle, the angle changes." As long as the vertex stays on the major arc, the inscribed angle stays constant. Only moving it to the minor arc (other side) changes the angle — to 180° minus the original.</p></div>
+    <div class="warn"><div class="wlbl">Confusing the intercepted arc</div><p>The intercepted arc is the arc "inside" the angle — the one the angle opens toward, on the opposite side of the circle from the vertex. Students sometimes measure the arc on the same side as the vertex, giving the supplementary arc instead.</p></div>
+  </div>
+</div>
+
+<!-- ======== PANEL 3: TANGENT LINES ======== -->
+<div class="panel" id="p2">
+  <div class="objective">
+    <div class="tag">Learning objective</div>
+    <p>I know that a line tangent to a circle is perpendicular to the radius drawn to the point of tangency — and I can apply and prove this relationship.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Key vocabulary</div>
+    <div class="vocab-row">
+      <div class="vocab-item"><div class="vterm">Tangent line</div><div class="vdef">A line that intersects a circle at exactly one point, called the point of tangency. It "just touches" the circle without crossing into the interior. A tangent line lies entirely outside the circle except at the single contact point.</div></div>
+      <div class="vocab-item"><div class="vterm">Secant line</div><div class="vdef">A line that intersects a circle at exactly two points. Unlike a tangent, a secant passes through the interior. A tangent can be thought of as a limiting case of a secant as the two intersection points converge to one.</div></div>
+      <div class="vocab-item"><div class="vterm">Point of tangency</div><div class="vdef">The single point where a tangent line touches the circle. At this point, the tangent line and the circle share exactly one point and the tangent line is perpendicular to the radius drawn to that point.</div></div>
+      <div class="vocab-item"><div class="vterm">Perpendicularity</div><div class="vdef">Two lines or segments are perpendicular if they meet at a 90° angle. The tangent-radius perpendicularity theorem states that at the point of tangency, the tangent line and the radius are always perpendicular — no exceptions.</div></div>
+      <div class="vocab-item"><div class="vterm">External point</div><div class="vdef">A point outside the circle. From any external point, exactly two tangent lines can be drawn to the circle. The two tangent segments from an external point to the points of tangency are always equal in length.</div></div>
+      <div class="vocab-item"><div class="vterm">Tangent segment</div><div class="vdef">The portion of a tangent line from an external point to the point of tangency. Two tangent segments drawn from the same external point are congruent — a consequence of the perpendicularity theorem and HL congruence.</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">The theorem and its proof</div>
+    <div class="example-block">
+      <div class="example-label">Theorem statement</div>
+      <div class="explain" style="margin-bottom:10px;">If a line is tangent to a circle, then it is perpendicular to the radius drawn to the point of tangency. The converse is also true: if a line is perpendicular to a radius at the radius's endpoint on the circle, then it is tangent to the circle.</div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">Proof by contradiction</div>
+      <div class="math">Suppose tangent line ℓ touches circle O at point P,
+but radius OP is NOT perpendicular to ℓ.
+
+Then the perpendicular from center O to line ℓ
+lands at some other point Q ≠ P on ℓ.
+
+Since OQ ⊥ ℓ, OQ is the shortest distance from O to ℓ.
+So OQ < OP = r.
+
+But OQ < r means Q is inside the circle.
+Line ℓ passes through Q (inside) and extends infinitely,
+so ℓ must cross the circle at two points.
+This contradicts the definition of a tangent (exactly one point).
+
+Therefore our assumption was false: OP ⊥ ℓ. ∎</div>
+      <div class="explain">The key lemma is: the shortest distance from a point to a line is the perpendicular distance. This can be established geometrically before the proof. Once students accept that lemma, the contradiction follows cleanly.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Interactive demo</div>
+    <div class="demo-box">
+      <canvas id="tc2" width="640" height="300"></canvas>
+      <div class="demo-controls">
+        <div class="ctrl-grp"><label>Point of tangency:</label><input type="range" id="tan-angle" min="0" max="359" value="45" step="5" style="width:120px;"><span id="tan-anglev">45°</span></div>
+        <div class="ctrl-grp"><label>Radius size:</label><input type="range" id="tan-r" min="50" max="100" value="80" step="5" style="width:80px;"><span id="tan-rv">80</span></div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-card">
+        <div class="ilbl">Angle at point of tangency</div>
+        <div id="tan-vals" style="font-size:13px;line-height:1.9;font-family:'Courier New',monospace;"></div>
+      </div>
+      <div class="info-card">
+        <div class="ilbl">Equal tangent segments</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.6;">From an external point, the two tangent segments to a circle are always equal in length. Proof: both right triangles share the hypotenuse (distance from external point to center) and a leg (the radius). By the Hypotenuse-Leg theorem, the triangles are congruent, so the tangent segments are equal.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Clarifying examples</div>
+    <div class="example-block">
+      <div class="example-label">Using the 90° angle to find missing angles</div>
+      <div class="math">Tangent ℓ at P, center O, second radius OQ.
+∠QOP = 130°.
+
+Since OP ⊥ ℓ: ∠OPℓ = 90°
+Angles in quadrilateral sum to 360°:
+  ∠OPℓ + ∠QOP + ∠OQℓ + ∠x = 360°
+  90°  + 130°  + 90°   + ∠x = 360°
+  ∠x = 50°</div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">Finding tangent segment length — Pythagorean theorem</div>
+      <div class="math">Center O, radius r = 5.
+External point A, distance OA = 13.
+Tangent from A touches circle at P.
+
+Since OP ⊥ AP: triangle OPA is a right triangle.
+  OA² = OP² + AP²
+  13² = 5²  + AP²
+  169 = 25  + AP²
+  AP² = 144
+  AP = 12</div>
+      <div class="explain">The perpendicularity theorem directly creates a right triangle: the right angle is at the point of tangency, the hypotenuse is the line from the external point to the center, and one leg is the radius. The Pythagorean theorem then gives the tangent length.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Common misconceptions</div>
+    <div class="warn"><div class="wlbl">Any non-crossing line is a tangent</div><p>"A line that doesn't cross the circle is tangent to it." A line that misses the circle entirely is not a tangent — it's just an external line. A tangent must touch the circle at exactly one point.</p></div>
+    <div class="warn"><div class="wlbl">Perpendicularity to any chord</div><p>"The 90° angle is between the tangent and any chord at the point of tangency." The right angle is specifically between the tangent and the radius drawn to that exact point. A different chord at the same point would not necessarily be perpendicular to the tangent.</p></div>
+    <div class="warn"><div class="wlbl">Tangent and secant confusion</div><p>"A tangent touches the circle at one point and a secant doesn't touch it at all." A secant intersects the circle at two points — it does cross the circle. The distinction is one intersection point (tangent) vs. two intersection points (secant).</p></div>
+  </div>
+</div>
+
+<!-- ======== PANEL 4: INSCRIBED QUADRILATERALS ======== -->
+<div class="panel" id="p3">
+  <div class="objective">
+    <div class="tag">Learning objective</div>
+    <p>I can prove that opposite angles in a quadrilateral inscribed in a circle are supplementary — and use this theorem to solve problems.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Key vocabulary</div>
+    <div class="vocab-row">
+      <div class="vocab-item"><div class="vterm">Cyclic quadrilateral</div><div class="vdef">A quadrilateral with all four vertices lying on a single circle. Also called an inscribed quadrilateral. Not every quadrilateral is cyclic — the vertices must all lie exactly on the same circle.</div></div>
+      <div class="vocab-item"><div class="vterm">Circumscribed circle (circumcircle)</div><div class="vdef">The circle that passes through all four vertices of a cyclic quadrilateral. Every triangle has a circumcircle; only special quadrilaterals do. The center of the circumcircle is equidistant from all four vertices.</div></div>
+      <div class="vocab-item"><div class="vterm">Supplementary angles</div><div class="vdef">Two angles whose measures sum to 180°. In a cyclic quadrilateral, each pair of opposite angles is supplementary. This is a necessary AND sufficient condition: a quadrilateral is cyclic if and only if its opposite angles are supplementary.</div></div>
+      <div class="vocab-item"><div class="vterm">Opposite angles</div><div class="vdef">In a quadrilateral ABCD, the opposite angle pairs are: (∠A and ∠C) and (∠B and ∠D). These are the angles that do not share a side with each other. Adjacent angles share a side.</div></div>
+      <div class="vocab-item"><div class="vterm">Biconditional (if and only if)</div><div class="vdef">The theorem is a biconditional: a quadrilateral is cyclic ↔ opposite angles are supplementary. This means the theorem can be used both to find missing angles in a known cyclic quadrilateral AND to test whether a given quadrilateral is cyclic.</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">The theorem</div>
+    <div class="example-block">
+      <div class="example-label">Cyclic quadrilateral theorem <span class="badge badge-purple">Key theorem</span></div>
+      <div class="math">If quadrilateral ABCD is inscribed in a circle, then:
+  ∠A + ∠C = 180°
+  ∠B + ∠D = 180°
+
+Converse: if opposite angles of a quadrilateral are
+supplementary, then it can be inscribed in a circle.</div>
+      <div class="explain">The theorem is an "if and only if" statement — the condition is both necessary and sufficient for a quadrilateral to be cyclic. This makes it a test as well as a consequence.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Proof — step by step</div>
+    <div class="demo-box" style="padding:1.25rem;">
+      <div style="margin-bottom:12px;font-size:13px;color:var(--text2);">Walk through the proof one step at a time. The proof relies directly on the Inscribed Angle Theorem from Lesson 2.</div>
+      <div id="proof-steps"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;align-items:center;">
+        <button class="step-btn" id="proof-prev" onclick="proofStep(-1)">← Back</button>
+        <button class="step-btn" id="proof-next" onclick="proofStep(1)">Next →</button>
+        <span id="proof-counter" style="font-size:13px;color:var(--text3);margin-left:4px;"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Interactive demo</div>
+    <div class="demo-box">
+      <canvas id="qc" width="640" height="300"></canvas>
+      <div class="demo-controls">
+        <div class="ctrl-grp"><label>Vertex A:</label><input type="range" id="qa" min="0" max="359" value="100" step="5" style="width:100px;"></div>
+        <div class="ctrl-grp"><label>Vertex B:</label><input type="range" id="qb" min="0" max="359" value="200" step="5" style="width:100px;"></div>
+        <div class="ctrl-grp"><label>Vertex C:</label><input type="range" id="qc2" min="0" max="359" value="280" step="5" style="width:100px;"></div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-card">
+        <div class="ilbl">Angle measures</div>
+        <div id="quad-vals" style="font-size:13px;line-height:1.9;font-family:'Courier New',monospace;"></div>
+      </div>
+      <div class="info-card">
+        <div class="ilbl">Opposite angle sums</div>
+        <div id="quad-sums" style="font-size:13px;line-height:1.9;font-family:'Courier New',monospace;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Clarifying examples</div>
+    <div class="example-block">
+      <div class="example-label">Find missing angles in a cyclic quadrilateral</div>
+      <div class="math">Cyclic quadrilateral ABCD.
+∠A = 75°,  ∠B = 110°
+
+∠C = 180° − 75°  = 105°   (opposite to ∠A)
+∠D = 180° − 110° = 70°    (opposite to ∠B)
+
+Check: 75 + 105 = 180 ✓   110 + 70 = 180 ✓</div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">Test whether a quadrilateral is cyclic</div>
+      <div class="math">Quadrilateral with angles 85°, 95°, 95°, 85°.
+Opposite pairs: 85 + 95 = 180 ✓  and  95 + 85 = 180 ✓
+→ This quadrilateral IS cyclic.
+
+Quadrilateral with angles 80°, 100°, 110°, 70°.
+Opposite pairs: 80 + 110 = 190 ≠ 180
+→ This quadrilateral is NOT cyclic.</div>
+      <div class="explain">The theorem works in both directions. When all four angle measures are given, check each opposite pair. If both pairs sum to 180°, the quadrilateral is cyclic. If either pair fails, it is not.</div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">Rectangles are always cyclic</div>
+      <div class="math">A rectangle has all angles equal to 90°.
+Opposite pairs: 90° + 90° = 180° ✓
+
+Every rectangle can be inscribed in a circle.
+The circumcircle's diameter equals the rectangle's diagonal.
+
+(By Thales' theorem: each corner sees the diagonal at 90°,
+confirming the diagonal is a diameter.)</div>
+      <div class="explain">This connects back to Lesson 2's Thales' theorem — the same logic applies here. A parallelogram (non-rectangle) with equal opposite angles would need those angles to each equal 90° to be cyclic, so only rectangles among parallelograms are cyclic.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Common misconceptions</div>
+    <div class="warn"><div class="wlbl">Opposite angles are equal, not supplementary</div><p>"Opposite angles in a cyclic quadrilateral are equal." They are supplementary — they sum to 180°. Equal opposite angles only occur in the special case of a rectangle (where each equals 90°).</p></div>
+    <div class="warn"><div class="wlbl">Applying the theorem to non-cyclic quadrilaterals</div><p>"I can use this rule on any quadrilateral." The theorem only applies when all four vertices lie on the same circle. Always verify the quadrilateral is cyclic — or that you're asked to prove it is — before applying the theorem.</p></div>
+    <div class="warn"><div class="wlbl">Adjacent angles are supplementary</div><p>"Adjacent angles in a cyclic quadrilateral sum to 180°." Adjacent angles are NOT necessarily supplementary. Only opposite angles are guaranteed to sum to 180°. Adjacent angles are supplementary only when the connecting side is a diameter.</p></div>
+  </div>
+</div>
+
+<script>
+const panels=document.querySelectorAll('.panel'),tabs=document.querySelectorAll('.tab');
+function switchTab(i){panels.forEach((p,j)=>p.classList.toggle('active',j===i));tabs.forEach((t,j)=>t.classList.toggle('active',j===i));if(i===0)drawP();if(i===1)drawIA();if(i===2)drawTan();if(i===3)drawQ();}
+
+function drawGrid(ctx,W,H,cx,cy,sc){ctx.strokeStyle='rgba(128,128,128,0.12)';ctx.lineWidth=0.5;for(let x=-12;x<=12;x++){ctx.beginPath();ctx.moveTo(cx+x*sc,0);ctx.lineTo(cx+x*sc,H);ctx.stroke();}for(let y=-6;y<=6;y++){ctx.beginPath();ctx.moveTo(0,cy+y*sc);ctx.lineTo(W,cy+y*sc);ctx.stroke();}ctx.strokeStyle='rgba(128,128,128,0.35)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();ctx.fillStyle='rgba(128,128,128,0.5)';ctx.font='10px monospace';for(let x=-9;x<=9;x+=3){if(x!==0)ctx.fillText(x,cx+x*sc-4,cy+12);}for(let y=-4;y<=4;y+=2){if(y!==0)ctx.fillText(-y,cx+4,cy+y*sc+4);}}
+
+const pc=document.getElementById('pc'),pctx=pc.getContext('2d');
+function drawP(){const W=pc.offsetWidth||640,H=300;pc.width=W;pc.height=H;const cx=W/2,cy=H/2,sc=28,p2=+document.getElementById('pp').value,h=+document.getElementById('ph').value,k=+document.getElementById('pk').value;document.getElementById('ppv').textContent=p2;document.getElementById('phv').textContent=h;document.getElementById('pkv').textContent=k;pctx.clearRect(0,0,W,H);drawGrid(pctx,W,H,cx,cy,sc);if(p2===0){document.getElementById('par-eq').textContent='p = 0: degenerate';return;}function ts(px,py){return{sx:cx+px*sc,sy:cy-py*sc};}const dsy=cy-(k-p2)*sc;pctx.strokeStyle='rgba(216,90,48,0.6)';pctx.lineWidth=1.5;pctx.setLineDash([6,4]);pctx.beginPath();pctx.moveTo(0,dsy);pctx.lineTo(W,dsy);pctx.stroke();pctx.setLineDash([]);pctx.fillStyle='rgba(216,90,48,0.7)';pctx.font='11px sans-serif';pctx.fillText('directrix y='+(k-p2),6,dsy-4);const fs=ts(h,k+p2);pctx.beginPath();pctx.arc(fs.sx,fs.sy,5,0,Math.PI*2);pctx.fillStyle='#7F77DD';pctx.fill();pctx.fillStyle='rgba(127,119,221,0.8)';pctx.font='11px sans-serif';pctx.fillText('F('+h+','+(k+p2)+')',fs.sx+7,fs.sy-4);const vs=ts(h,k);pctx.beginPath();pctx.arc(vs.sx,vs.sy,4,0,Math.PI*2);pctx.fillStyle='#1D9E75';pctx.fill();pctx.fillStyle='rgba(15,110,86,0.8)';pctx.font='11px sans-serif';pctx.fillText('V('+h+','+k+')',vs.sx+6,vs.sy+14);pctx.strokeStyle='rgba(29,158,117,0.25)';pctx.lineWidth=1;pctx.setLineDash([4,4]);pctx.beginPath();pctx.moveTo(vs.sx,0);pctx.lineTo(vs.sx,H);pctx.stroke();pctx.setLineDash([]);pctx.strokeStyle='#378ADD';pctx.lineWidth=2.5;pctx.beginPath();let started=false;for(let px=-12;px<=12;px+=0.05){const py=(px-h)*(px-h)/(4*p2)+k,s=ts(px,py);if(s.sy<-10||s.sy>H+10){started=false;continue;}if(!started){pctx.moveTo(s.sx,s.sy);started=true;}else pctx.lineTo(s.sx,s.sy);}pctx.stroke();const sx2=h+2*p2,sy2=(sx2-h)*(sx2-h)/(4*p2)+k,ss=ts(sx2,sy2),fpt=ts(h,k+p2);pctx.strokeStyle='rgba(127,119,221,0.5)';pctx.lineWidth=1;pctx.setLineDash([3,3]);pctx.beginPath();pctx.moveTo(ss.sx,ss.sy);pctx.lineTo(fpt.sx,fpt.sy);pctx.stroke();pctx.strokeStyle='rgba(216,90,48,0.5)';pctx.beginPath();pctx.moveTo(ss.sx,ss.sy);pctx.lineTo(ss.sx,dsy);pctx.stroke();pctx.setLineDash([]);pctx.beginPath();pctx.arc(ss.sx,ss.sy,3,0,Math.PI*2);pctx.fillStyle='#378ADD';pctx.fill();const hs=h===0?'':h>0?'\u2212'+h:'+'+Math.abs(h),ks=k===0?'':k>0?'\u2212'+k:'+'+Math.abs(k);document.getElementById('par-eq').textContent=`(x${hs})\u00B2 = ${4*p2}(y${ks})`;document.getElementById('par-desc').textContent=`Opens ${p2>0?'upward':'downward'}. |p| = ${Math.abs(p2)} — larger |p| = wider parabola.`;document.getElementById('par-vals').innerHTML=`Focus:     (${h}, ${k+p2})\nDirectrix: y = ${k-p2}\nVertex:    (${h}, ${k})\np =        ${p2}`;}
+['pp','ph','pk'].forEach(id=>document.getElementById(id).addEventListener('input',drawP));
+
+const iac=document.getElementById('iac'),iactx=iac.getContext('2d');
+function drawIA(){
+  const W=iac.offsetWidth||640,H=320;iac.width=W;iac.height=H;
+  const cx=W/2,cy=H/2,R=110;
+  const vtxDeg=+document.getElementById('ia-angle').value;
+  const arcSpan=+document.getElementById('ia-arc').value;
+  document.getElementById('ia-anglev').textContent=vtxDeg+'°';
+  document.getElementById('ia-arcv').textContent=arcSpan+'°';
+  iactx.clearRect(0,0,W,H);
+
+  // arc span > 180 means vertex is on the MINOR arc — inscribed angle becomes obtuse/reflex
+  const onMinorArc = arcSpan > 180;
+  // B and C define the intercepted arc, placed opposite vertex A
+  const arcMid = (vtxDeg+180)*Math.PI/180;
+  const B_deg = (vtxDeg+180 - arcSpan/2)*Math.PI/180;
+  const C_deg = (vtxDeg+180 + arcSpan/2)*Math.PI/180;
+  const A_deg = vtxDeg*Math.PI/180;
+  function pt(a){return{x:cx+R*Math.cos(a),y:cy-R*Math.sin(a)};}
+  const A=pt(A_deg),B=pt(B_deg),C=pt(C_deg),O={x:cx,y:cy};
+
+  // circle
+  iactx.strokeStyle='rgba(128,128,128,0.25)';iactx.lineWidth=1;
+  iactx.beginPath();iactx.arc(cx,cy,R,0,Math.PI*2);iactx.stroke();
+
+  // shade the intercepted arc in orange
+  // arc from B to C going the short way (the arc NOT containing A when arcSpan<=180, containing A when arcSpan>180)
+  const bAng = -B_deg, cAng = -C_deg;
+  iactx.strokeStyle='rgba(216,90,48,0.55)';iactx.lineWidth=5;
+  iactx.beginPath();
+  // draw the arc that spans arcSpan degrees — always the one "inside" the inscribed angle
+  iactx.arc(cx,cy,R, bAng, cAng, false);
+  iactx.stroke();
+
+  // label the arc
+  const arcMidAngle = (vtxDeg+180)*Math.PI/180;
+  const arcLabelR = R+18;
+  iactx.fillStyle='rgba(216,90,48,0.8)';iactx.font='bold 11px sans-serif';
+  iactx.fillText('arc='+arcSpan+'°', cx+arcLabelR*Math.cos(arcMidAngle)-14, cy-arcLabelR*Math.sin(arcMidAngle)+4);
+
+  // central angle radii (dashed purple)
+  iactx.strokeStyle='#7F77DD';iactx.lineWidth=1.5;iactx.setLineDash([4,3]);
+  iactx.beginPath();iactx.moveTo(O.x,O.y);iactx.lineTo(B.x,B.y);iactx.stroke();
+  iactx.beginPath();iactx.moveTo(O.x,O.y);iactx.lineTo(C.x,C.y);iactx.stroke();
+  iactx.setLineDash([]);
+
+  // inscribed angle sides (blue)
+  iactx.strokeStyle='#378ADD';iactx.lineWidth=2;
+  iactx.beginPath();iactx.moveTo(A.x,A.y);iactx.lineTo(B.x,B.y);iactx.stroke();
+  iactx.beginPath();iactx.moveTo(A.x,A.y);iactx.lineTo(C.x,C.y);iactx.stroke();
+
+  // --- angle arcs at A (inscribed) and O (central) ---
+  // Inscribed angle at A
+  const inscribedDeg = arcSpan/2; // always exactly half, even for reflex
+  const angAB = Math.atan2(B.y-A.y, B.x-A.x);
+  const angAC = Math.atan2(C.y-A.y, C.x-A.x);
+  const ia_r = inscribedDeg > 90 ? 18 : 22;
+  iactx.strokeStyle='#378ADD';iactx.lineWidth=1.5;
+  // draw arc from angAB to angAC going the correct direction
+  // when arcSpan<=180 vertex is on major arc → angle is acute/right, goes CCW from AB to AC through interior
+  // when arcSpan>180 vertex is on minor arc → angle is obtuse, larger sweep
+  iactx.beginPath();
+  iactx.arc(A.x,A.y,ia_r,angAB,angAC,false);
+  iactx.stroke();
+  // label inscribed angle
+  const bisectorAng = (angAB+angAC)/2;
+  const labelDist = ia_r+14;
+  iactx.fillStyle='#185FA5';iactx.font='bold 12px sans-serif';
+  iactx.fillText(inscribedDeg+'°', A.x+labelDist*Math.cos(bisectorAng)-10, A.y+labelDist*Math.sin(bisectorAng)+4);
+
+  // Central angle at O
+  const angOB = Math.atan2(B.y-O.y, B.x-O.x);
+  const angOC = Math.atan2(C.y-O.y, C.x-O.x);
+  iactx.strokeStyle='#7F77DD';iactx.lineWidth=1.5;
+  iactx.beginPath();iactx.arc(O.x,O.y,26,angOB,angOC,false);iactx.stroke();
+  const bisectorO = (angOB+angOC)/2;
+  iactx.fillStyle='#3C3489';iactx.font='bold 12px sans-serif';
+  iactx.fillText(arcSpan+'°', O.x+40*Math.cos(bisectorO)-10, O.y+40*Math.sin(bisectorO)+4);
+
+  // center dot + label
+  iactx.fillStyle='#7F77DD';iactx.beginPath();iactx.arc(O.x,O.y,4,0,Math.PI*2);iactx.fill();
+  iactx.fillStyle='rgba(127,119,221,0.8)';iactx.font='11px sans-serif';iactx.fillText('O',O.x+6,O.y-6);
+
+  // vertex dots
+  function dot(p,color,lbl){
+    iactx.beginPath();iactx.arc(p.x,p.y,5,0,Math.PI*2);iactx.fillStyle=color;iactx.fill();
+    const dx=p.x-cx,dy=p.y-cy,n=Math.sqrt(dx*dx+dy*dy);
+    iactx.fillStyle='rgba(40,40,40,0.85)';iactx.font='bold 12px sans-serif';
+    iactx.fillText(lbl,p.x+dx/n*14-4,p.y+dy/n*14+4);
+  }
+  dot(A,'#378ADD','A');dot(B,'#D85A30','B');dot(C,'#D85A30','C');
+
+  // note when vertex crosses into minor arc
+  const noteColor = onMinorArc ? '#D85A30' : 'var(--text2)';
+  const noteText = onMinorArc
+    ? `⚠ Arc span ${arcSpan}° > 180° — A is now on the minor arc. Inscribed angle = ${inscribedDeg}° (obtuse).`
+    : `Vertex A is on the major arc. Inscribed angle = ${inscribedDeg}°.`;
+  iactx.fillStyle=onMinorArc?'rgba(216,90,48,0.85)':'rgba(100,100,100,0.7)';
+  iactx.font='11px sans-serif';iactx.fillText(noteText,8,H-8);
+
+  // info panel updates
+  document.getElementById('ia-vals').innerHTML=
+    `Intercepted arc BC  = ${arcSpan}°\nCentral \u2220BOC        = ${arcSpan}°\nInscribed \u2220BAC     = ${inscribedDeg}°\nVertex on ${onMinorArc?'minor arc (obtuse)':'major arc (acute/right)'}`;
+  document.getElementById('ia-rel').innerHTML=
+    `<span style="color:var(--blue-text)">\u2220BAC (inscribed)</span> = \u00BD \u00D7 <span style="color:var(--purple-text)">\u2220BOC (central)</span>\n\n${inscribedDeg}\u00B0 = \u00BD \u00D7 ${arcSpan}\u00B0  \u2713`
+    +(onMinorArc?`\n\n<span style="color:#D85A30">When arc > 180\u00B0, A crosses to the minor arc and the inscribed angle becomes obtuse (> 90\u00B0). The half-arc rule still holds exactly.</span>`:'\n\nDrag vertex or change arc span to explore.');
+}
+document.getElementById('ia-angle').addEventListener('input',drawIA);document.getElementById('ia-arc').addEventListener('input',drawIA);
+
+const tc2=document.getElementById('tc2'),tc2ctx=tc2.getContext('2d');
+function drawTan(){const W=tc2.offsetWidth||640,H=300;tc2.width=W;tc2.height=H;const cx=W/2,cy=H/2,R=+document.getElementById('tan-r').value,angDeg=+document.getElementById('tan-angle').value;document.getElementById('tan-anglev').textContent=angDeg+'°';document.getElementById('tan-rv').textContent=R;const ang=angDeg*Math.PI/180,px=cx+R*Math.cos(ang),py=cy-R*Math.sin(ang);tc2ctx.clearRect(0,0,W,H);tc2ctx.strokeStyle='rgba(55,138,221,0.4)';tc2ctx.lineWidth=1.5;tc2ctx.beginPath();tc2ctx.arc(cx,cy,R,0,Math.PI*2);tc2ctx.stroke();tc2ctx.fillStyle='rgba(55,138,221,0.06)';tc2ctx.fill();const tx=-Math.sin(ang),ty=Math.cos(ang),len=200;tc2ctx.strokeStyle='#1D9E75';tc2ctx.lineWidth=2.5;tc2ctx.beginPath();tc2ctx.moveTo(px-tx*len,py+ty*len);tc2ctx.lineTo(px+tx*len,py-ty*len);tc2ctx.stroke();tc2ctx.strokeStyle='#378ADD';tc2ctx.lineWidth=2;tc2ctx.beginPath();tc2ctx.moveTo(cx,cy);tc2ctx.lineTo(px,py);tc2ctx.stroke();const bsize=12,rx=Math.cos(ang),ry=-Math.sin(ang),tx2=tx,ty2=-ty;tc2ctx.strokeStyle='#D85A30';tc2ctx.lineWidth=1.5;tc2ctx.beginPath();tc2ctx.moveTo(px-rx*bsize,py-ry*bsize);tc2ctx.lineTo(px-rx*bsize+tx2*bsize,py-ry*bsize+ty2*bsize);tc2ctx.lineTo(px+tx2*bsize,py+ty2*bsize);tc2ctx.stroke();tc2ctx.fillStyle='#378ADD';tc2ctx.beginPath();tc2ctx.arc(cx,cy,5,0,Math.PI*2);tc2ctx.fill();tc2ctx.fillStyle='rgba(55,138,221,0.8)';tc2ctx.font='12px sans-serif';tc2ctx.fillText('O (center)',cx+7,cy-6);tc2ctx.fillStyle='#1D9E75';tc2ctx.beginPath();tc2ctx.arc(px,py,5,0,Math.PI*2);tc2ctx.fill();tc2ctx.fillStyle='rgba(15,110,86,0.8)';tc2ctx.font='12px sans-serif';tc2ctx.fillText('P (tangency)',px+7,py-7);tc2ctx.fillStyle='rgba(55,138,221,0.7)';tc2ctx.font='11px sans-serif';tc2ctx.fillText('radius r',cx+(px-cx)/2+6,cy+(py-cy)/2-4);tc2ctx.fillStyle='rgba(29,158,117,0.8)';tc2ctx.font='11px sans-serif';tc2ctx.fillText('tangent line \u2113',px+tx*80+5,py-ty*80-4);document.getElementById('tan-vals').innerHTML=`Radius OP \u22A5 tangent \u2113 at P:\n\u2220OPℓ = 90\u00B0 (always, by theorem)\n\nDrag the point of tangency —\nthe right angle follows it everywhere.`;}
+document.getElementById('tan-angle').addEventListener('input',drawTan);document.getElementById('tan-r').addEventListener('input',drawTan);
+
+const qcanvas=document.getElementById('qc'),qctx=qcanvas.getContext('2d');
+function drawQ(){
+  const W=qcanvas.offsetWidth||640,H=320;qcanvas.width=W;qcanvas.height=H;
+  const cx=W/2,cy=H/2,R=110;
+  const aD=+document.getElementById('qa').value;
+  const bD=+document.getElementById('qb').value;
+  const cD=+document.getElementById('qc2').value;
+  const dD_raw=(aD+bD+cD)%360;
+  // Sort all four angles so vertices always connect in CCW order — no self-intersection
+  const raw=[
+    {deg:aD,label:'A',color:'#378ADD'},
+    {deg:bD,label:'B',color:'#7F77DD'},
+    {deg:cD,label:'C',color:'#1D9E75'},
+    {deg:dD_raw,label:'D',color:'#D85A30'}
+  ];
+  raw.sort((a,b)=>a.deg-b.deg);
+  function pt(d){const a=d*Math.PI/180;return{x:cx+R*Math.cos(a),y:cy-R*Math.sin(a)};}
+  const verts=raw.map(v=>({...v,pt:pt(v.deg)}));
+  const n=verts.length;
+  qctx.clearRect(0,0,W,H);
+  // circle
+  qctx.strokeStyle='rgba(128,128,128,0.25)';qctx.lineWidth=1;
+  qctx.beginPath();qctx.arc(cx,cy,R,0,Math.PI*2);qctx.stroke();
+  // convex quadrilateral
+  qctx.strokeStyle='#378ADD';qctx.lineWidth=2;qctx.fillStyle='rgba(55,138,221,0.07)';
+  qctx.beginPath();
+  verts.forEach((v,i)=>i===0?qctx.moveTo(v.pt.x,v.pt.y):qctx.lineTo(v.pt.x,v.pt.y));
+  qctx.closePath();qctx.fill();qctx.stroke();
+  // interior angles via dot product
+  function interiorAngle(prev,curr,next){
+    const ax=prev.x-curr.x,ay=prev.y-curr.y,bx=next.x-curr.x,by=next.y-curr.y;
+    const cos=(ax*bx+ay*by)/(Math.sqrt(ax*ax+ay*ay)*Math.sqrt(bx*bx+by*by));
+    return Math.acos(Math.max(-1,Math.min(1,cos)))*180/Math.PI;
+  }
+  const angles=verts.map((_,i)=>interiorAngle(verts[(i-1+n)%n].pt,verts[i].pt,verts[(i+1)%n].pt));
+  // draw each vertex: dot, arc, label outside circle, angle value inside
+  verts.forEach((v,i)=>{
+    const ang=angles[i];
+    qctx.beginPath();qctx.arc(v.pt.x,v.pt.y,5,0,Math.PI*2);qctx.fillStyle=v.color;qctx.fill();
+    // angle arc
+    const prev=verts[(i-1+n)%n].pt,next=verts[(i+1)%n].pt;
+    const a1=Math.atan2(prev.y-v.pt.y,prev.x-v.pt.x);
+    const a2=Math.atan2(next.y-v.pt.y,next.x-v.pt.x);
+    qctx.strokeStyle=v.color;qctx.lineWidth=1.5;
+    qctx.beginPath();qctx.arc(v.pt.x,v.pt.y,16,a1,a2,false);qctx.stroke();
+    // letter label outside circle
+    const dx=v.pt.x-cx,dy=v.pt.y-cy,nl=Math.sqrt(dx*dx+dy*dy);
+    qctx.fillStyle=v.color;qctx.font='bold 13px sans-serif';
+    qctx.fillText(v.label,v.pt.x+dx/nl*16-4,v.pt.y+dy/nl*16+4);
+    // angle value inside quad (pushed inward from vertex)
+    qctx.fillStyle='rgba(20,20,20,0.82)';qctx.font='bold 11px sans-serif';
+    qctx.fillText(ang.toFixed(0)+'°',v.pt.x-dx/nl*30-10,v.pt.y-dy/nl*30+4);
+  });
+  // info panels
+  document.getElementById('quad-vals').innerHTML=
+    verts.map((v,i)=>'∠'+v.label+' = '+angles[i].toFixed(1)+'°').join('\n');
+  const s02=(angles[0]+angles[2]).toFixed(1),s13=(angles[1]+angles[3]).toFixed(1);
+  const ok02=Math.abs(parseFloat(s02)-180)<1.5,ok13=Math.abs(parseFloat(s13)-180)<1.5;
+  document.getElementById('quad-sums').innerHTML=
+    '∠'+verts[0].label+' + ∠'+verts[2].label+' = '+s02+'°  '+(ok02?'✓ ≈ 180°':'')+'\n'+
+    '∠'+verts[1].label+' + ∠'+verts[3].label+' = '+s13+'°  '+(ok13?'✓ ≈ 180°':'');
+}
+['qa','qb','qc2'].forEach(id=>document.getElementById(id).addEventListener('input',drawQ));
+
+const PROOF=[{stat:'Setup: cyclic quadrilateral ABCD inscribed in circle O.',reason:'Given — all four vertices lie on the circle. We want to prove ∠A + ∠C = 180°.'},{stat:'Define arc BCD (the arc not containing vertex A) = 2α.',reason:'We choose to express arc measure in terms of α so the algebra is clean. The full circle = 360°.'},{stat:'∠A = α, because ∠A is an inscribed angle intercepting arc BCD.',reason:'Inscribed Angle Theorem: inscribed angle = ½ × intercepted arc = ½ × 2α = α.'},{stat:'Arc BAD (the arc containing A) = 360° − 2α.',reason:'The two arcs BCD and BAD together form the full circle: 360°. So arc BAD = 360° − 2α.'},{stat:'∠C = ½ × arc BAD = ½(360° − 2α) = 180° − α.',reason:'∠C is an inscribed angle intercepting arc BAD (the arc on the opposite side of the circle from C). Apply the Inscribed Angle Theorem.'},{stat:'∠A + ∠C = α + (180° − α) = 180°.',reason:'The α terms cancel. Opposite angles are supplementary. ∎'},{stat:'By the same argument: ∠B + ∠D = 180°.',reason:'Define arc ACD = 2β. Then ∠B = β (inscribed in arc ACD) and ∠D = 180° − β (inscribed in arc ABD = 360° − 2β). The α terms cancel identically.'}];
+let proofIdx=0;
+function renderProof(){let html='';for(let i=0;i<=proofIdx;i++){const l=i===proofIdx;html+=`<div class="proof-step" style="opacity:${l?1:0.5}"><div class="pnum">${i+1}</div><div><div class="pstat">${PROOF[i].stat}</div><div class="preason">Reason: ${PROOF[i].reason}</div></div></div>`;}document.getElementById('proof-steps').innerHTML=html;document.getElementById('proof-counter').textContent=`Step ${proofIdx+1} of ${PROOF.length}`;document.getElementById('proof-prev').disabled=proofIdx===0;document.getElementById('proof-next').disabled=proofIdx>=PROOF.length-1;}
+function proofStep(dir){proofIdx=Math.max(0,Math.min(PROOF.length-1,proofIdx+dir));renderProof();}
+
+window.addEventListener('load',()=>{drawP();drawIA();renderProof();});
+window.addEventListener('resize',()=>{const i=[...panels].findIndex(p=>p.classList.contains('active'));if(i===0)drawP();if(i===1)drawIA();if(i===2)drawTan();if(i===3)drawQ();});
+document.querySelectorAll('.tab').forEach((t,i)=>t.addEventListener('click',()=>{setTimeout(()=>{if(i===0)drawP();if(i===1)drawIA();if(i===2)drawTan();if(i===3)drawQ();},50);}));
+</script>
+</body>
+</html>

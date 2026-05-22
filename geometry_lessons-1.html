@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometry Lessons — Transformations & Circles</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #ffffff; --bg2: #f6f5f1; --bg3: #eeede9;
+    --text: #1a1a18; --text2: #5f5e5a; --text3: #888780;
+    --border: rgba(0,0,0,0.1); --border2: rgba(0,0,0,0.18);
+    --blue: #378ADD; --blue-bg: #E6F1FB; --blue-text: #0C447C;
+    --teal: #1D9E75; --teal-bg: #E1F5EE; --teal-text: #085041;
+    --coral: #D85A30; --coral-bg: #FAECE7; --coral-text: #712B13;
+    --purple-bg: #EEEDFE; --purple-text: #3C3489;
+    --amber-bg: #FAEEDA; --amber-text: #633806; --amber-border: rgba(186,117,23,0.3);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a; --bg2: #252523; --bg3: #2e2e2b;
+      --text: #f0efe9; --text2: #a8a79f; --text3: #6e6d68;
+      --border: rgba(255,255,255,0.1); --border2: rgba(255,255,255,0.18);
+      --blue-bg: #0c2d4a; --blue-text: #85B7EB;
+      --teal-bg: #052e20; --teal-text: #5DCAA5;
+      --coral-bg: #3a1a0c; --coral-text: #F0997B;
+      --purple-bg: #1e1b4a; --purple-text: #AFA9EC;
+      --amber-bg: #2e1f06; --amber-text: #FAC775; --amber-border: rgba(239,159,39,0.25);
+    }
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg3); color: var(--text); line-height: 1.6; min-height: 100vh; }
+  header { background: var(--bg); border-bottom: 0.5px solid var(--border); padding: 1.25rem 2rem; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  header h1 { font-size: 18px; font-weight: 500; }
+  header span { font-size: 13px; color: var(--text3); }
+  .tab-bar { background: var(--bg); border-bottom: 0.5px solid var(--border); display: flex; padding: 0 2rem; position: sticky; top: 0; z-index: 10; overflow-x: auto; }
+  .tab { padding: 12px 20px; font-size: 14px; color: var(--text2); cursor: pointer; border: none; background: none; border-bottom: 2px solid transparent; margin-bottom: -0.5px; transition: color 0.15s; font-family: inherit; white-space: nowrap; }
+  .tab.active { color: var(--text); border-bottom-color: var(--text); font-weight: 500; }
+  .tab:hover:not(.active) { color: var(--text); }
+  .panel { display: none; max-width: 860px; margin: 0 auto; padding: 2rem; }
+  .panel.active { display: block; }
+  .objective { background: var(--bg); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; border-left: 3px solid var(--blue); }
+  .objective .tag { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--text3); margin-bottom: 6px; }
+  .objective p { font-size: 15px; line-height: 1.65; }
+  .section { margin-bottom: 2rem; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--text3); margin-bottom: 12px; }
+  .def-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .def-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; }
+  .def-card .term { font-size: 11px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--blue-text); margin-bottom: 4px; }
+  .def-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .def-card p { font-size: 13px; color: var(--text2); line-height: 1.55; }
+  .def-card .formal { font-family: 'Courier New', monospace; font-size: 12px; background: var(--bg2); padding: 6px 8px; border-radius: 4px; margin-top: 8px; line-height: 1.6; white-space: pre-wrap; }
+  .vocab-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+  .vocab-item { background: var(--bg); border: 0.5px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+  .vocab-item .vterm { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+  .vocab-item .vdef { font-size: 12.5px; color: var(--text2); line-height: 1.55; }
+  .example-block { background: var(--bg); border: 0.5px solid var(--border); border-radius: 10px; padding: 1.1rem 1.25rem; margin-bottom: 10px; }
+  .example-label { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--text3); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .math { font-family: 'Courier New', monospace; font-size: 13.5px; background: var(--bg2); padding: 10px 14px; border-radius: 6px; margin: 8px 0; line-height: 1.8; white-space: pre-wrap; }
+  .explain { font-size: 13px; color: var(--text2); line-height: 1.6; margin-top: 8px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 500; }
+  .badge-rigid { background: var(--teal-bg); color: var(--teal-text); }
+  .badge-nonrigid { background: var(--coral-bg); color: var(--coral-text); }
+  .warn { background: var(--amber-bg); border: 0.5px solid var(--amber-border); border-radius: 6px; padding: 10px 14px; margin-bottom: 8px; }
+  .warn .wlbl { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--amber-text); margin-bottom: 4px; }
+  .warn p { font-size: 13px; line-height: 1.5; }
+  code { font-family: 'Courier New', monospace; font-size: 12.5px; background: var(--bg2); padding: 1px 5px; border-radius: 4px; }
+  .demo-box { background: var(--bg); border: 0.5px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 12px; }
+  canvas { display: block; width: 100%; }
+  .demo-controls { padding: 10px 14px; border-top: 0.5px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--bg2); }
+  .demo-controls label { font-size: 13px; color: var(--text2); }
+  select, input[type=range] { font-size: 13px; font-family: inherit; background: var(--bg); color: var(--text); border: 0.5px solid var(--border2); border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+  input[type=range] { padding: 0; cursor: pointer; accent-color: var(--blue); }
+  .info-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .info-card { background: var(--bg2); border-radius: 6px; padding: 10px 14px; }
+  .info-card .ilbl { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--text3); margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+  .info-card .notation { font-family: 'Courier New', monospace; font-size: 13px; margin-bottom: 4px; }
+  .info-card .idesc { font-size: 12px; color: var(--text2); line-height: 1.5; margin-top: 4px; }
+  .pt-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+  .pt-chip { background: var(--bg); border: 0.5px solid var(--border2); border-radius: 20px; padding: 2px 10px; font-size: 12px; font-family: 'Courier New', monospace; }
+  .pt-pre { color: var(--blue-text); } .pt-img { color: var(--teal-text); }
+  .ctrl-grp { display: flex; align-items: center; gap: 6px; }
+  .ctrl-grp span { font-size: 13px; font-weight: 500; min-width: 18px; }
+  @media (max-width: 600px) { .info-row { grid-template-columns: 1fr; } header, .panel { padding: 1rem; } .tab { padding: 10px 14px; font-size: 13px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Geometry — Coordinate Plane Unit</h1>
+  <span>Transformations · Circles · Completing the Square</span>
+</header>
+<nav class="tab-bar">
+  <button class="tab active" onclick="switchTab(0)">1 · Transformations</button>
+  <button class="tab" onclick="switchTab(1)">2 · Equation of a Circle</button>
+  <button class="tab" onclick="switchTab(2)">3 · Completing the Square</button>
+</nav>
+
+<!-- ======== PANEL 1 ======== -->
+<div class="panel active" id="p0">
+  <div class="objective">
+    <div class="tag">Learning objective</div>
+    <p>I can use coordinate transformation notation to take points in the plane as inputs and give other points as outputs — including rigid transformations, transformations as functions, and types of transformations.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Key vocabulary</div>
+    <div class="vocab-row">
+      <div class="vocab-item"><div class="vterm">Transformation</div><div class="vdef">A rule that moves every point in the plane to exactly one new point. Like a function: one input (x, y), one output (x′, y′). Written using arrow notation: (x, y) → (x′, y′).</div></div>
+      <div class="vocab-item"><div class="vterm">Pre-image</div><div class="vdef">The original figure before the transformation is applied. Its points are labeled with letters: A, B, C. Think of it as the input to the transformation function.</div></div>
+      <div class="vocab-item"><div class="vterm">Image</div><div class="vdef">The resulting figure after the transformation. Points are labeled with primes: A′, B′, C′ (read "A prime"). The image is the output. The pre-image and image share the same shape in rigid transformations.</div></div>
+      <div class="vocab-item"><div class="vterm">Rigid transformation (isometry)</div><div class="vdef">A transformation that preserves both distance and angle measure. Pre-image and image are congruent — same shape, same size. Translations, reflections, and rotations are all rigid.</div></div>
+      <div class="vocab-item"><div class="vterm">Non-rigid transformation</div><div class="vdef">A transformation that does NOT preserve distance. The image changes size. Dilations are the primary example. The image may be similar to the pre-image but is not congruent.</div></div>
+      <div class="vocab-item"><div class="vterm">Mapping notation</div><div class="vdef">The arrow → means "maps to." The rule (x, y) → (−y, x) means: given any input point (x, y), produce the output (−y, x). This is read as "the point (x, y) maps to (−y, x)."</div></div>
+      <div class="vocab-item"><div class="vterm">Congruence</div><div class="vdef">Two figures are congruent if one can be mapped onto the other by a rigid transformation (or a sequence of rigid transformations). Congruent figures have equal side lengths and equal angle measures.</div></div>
+      <div class="vocab-item"><div class="vterm">Composition of transformations</div><div class="vdef">Applying two or more transformations in sequence. The image of the first transformation becomes the pre-image for the second. Any rigid transformation can be expressed as a composition of reflections.</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Definitions — the four transformation types</div>
+    <div class="def-grid">
+      <div class="def-card">
+        <div class="term">Translation</div>
+        <h3>Sliding — no rotation, no flip</h3>
+        <p>Every point moves the same distance in the same direction. The shape does not turn or flip — it simply shifts. Described by a horizontal shift Δx and a vertical shift Δy. To apply: add Δx to x and Δy to y.</p>
+        <div class="formal">(x, y) → (x + Δx, y + Δy)
+
+Example: Δx = 3, Δy = −2
+(1, 4) → (4, 2)
+(0, 0) → (3, −2)  ← test origin first</div>
+      </div>
+      <div class="def-card">
+        <div class="term">Reflection</div>
+        <h3>Flipping across a fixed line</h3>
+        <p>Every point maps to a mirror-image point on the opposite side of the line of reflection. The line of reflection is the perpendicular bisector of the segment connecting each point to its image. Points on the line of reflection do not move.</p>
+        <div class="formal">Across x-axis: (x, y) → (x, −y)
+  y flips; x stays the same
+
+Across y-axis: (x, y) → (−x, y)
+  x flips; y stays the same
+
+Across y = x:  (x, y) → (y, x)
+  coordinates swap</div>
+      </div>
+      <div class="def-card">
+        <div class="term">Rotation</div>
+        <h3>Turning about a fixed center point</h3>
+        <p>Every point moves along a circular arc around the center of rotation, maintaining the same distance from it. The angle of rotation is measured counterclockwise (CCW) by default. The center of rotation itself does not move.</p>
+        <div class="formal">About the origin:
+90° CCW:   (x, y) → (−y,  x)
+180°:      (x, y) → (−x, −y)
+270° CCW:  (x, y) → ( y, −x)
+
+Derivation of 90° rule:
+"Swap coordinates, then negate the new x."</div>
+      </div>
+      <div class="def-card">
+        <div class="term">Dilation</div>
+        <h3>Scaling from a center — NOT rigid</h3>
+        <p>Every point moves toward or away from a fixed center by a scale factor k. Distances from the center are multiplied by k, so side lengths change. The image is similar to the pre-image but not congruent (unless k = 1).</p>
+        <div class="formal">From the origin, scale factor k:
+(x, y) → (kx, ky)
+
+k > 1:  enlargement (bigger)
+k = 1:  identity (no change)
+0 < k < 1: reduction (smaller)
+k < 0:  enlargement + 180° rotation</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">How to verify rigidity — the distance test</div>
+    <div class="example-block">
+      <div class="explain" style="margin-bottom:0;">Pick any two points in the pre-image. Compute the distance between them. Then compute the distance between their images. If these distances are equal, the transformation is rigid for that pair. If they are equal for every possible pair of points, the transformation is fully rigid. For dilations with k ≠ 1, the image distance equals k × the pre-image distance — so the transformation fails the test.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Interactive demo</div>
+    <div class="demo-box">
+      <canvas id="tc" height="300"></canvas>
+      <div class="demo-controls">
+        <div class="ctrl-grp">
+          <label>Transformation:</label>
+          <select id="ttype">
+            <option value="translate">Translation</option>
+            <option value="reflect_x">Reflection — x-axis</option>
+            <option value="reflect_y">Reflection — y-axis</option>
+            <option value="reflect_yx">Reflection — y = x</option>
+            <option value="rot90">Rotation 90° CCW</option>
+            <option value="rot180">Rotation 180°</option>
+            <option value="rot270">Rotation 270° CCW</option>
+            <option value="dilation">Dilation (non-rigid)</option>
+          </select>
+        </div>
+        <div class="ctrl-grp" id="tx-ctrl"><label>Δx:</label><input type="range" id="tx" min="-5" max="5" value="3" step="1" style="width:80px;"><span id="txv">3</span></div>
+        <div class="ctrl-grp" id="ty-ctrl"><label>Δy:</label><input type="range" id="ty" min="-5" max="5" value="-2" step="1" style="width:80px;"><span id="tyv">-2</span></div>
+        <div class="ctrl-grp" id="dk-ctrl" style="display:none"><label>Scale k:</label><input type="range" id="dk" min="1" max="4" value="2" step="1" style="width:80px;"><span id="dkv">2</span></div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-card">
+        <div class="ilbl">Notation <span id="rigid-badge" class="badge badge-rigid">Rigid</span></div>
+        <div class="notation" id="notation-text"></div>
+        <div class="idesc" id="desc-text"></div>
+      </div>
+      <div class="info-card">
+        <div class="ilbl">Mapped vertices</div>
+        <div id="pts-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Clarifying examples</div>
+    <div class="example-block">
+      <div class="example-label">Translation — reading the signs</div>
+      <div class="math">(x, y) → (x + 3, y − 2)</div>
+      <div class="explain">Substitute any point to find its image. Point A = (1, 4) maps to (1+3, 4−2) = (4, 2). Always verify by testing the origin: (0, 0) → (3, −2), which is right 3, down 2. The sign in the notation matches the direction of movement — positive Δx is right, negative is left, positive Δy is up, negative is down.</div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">Reflection — which coordinate changes?</div>
+      <div class="math">Across x-axis: (3, 5) → (3, −5)    [only y flips]
+Across y-axis: (3, 5) → (−3, 5)   [only x flips]
+Across y = x:  (3, 5) → (5, 3)    [coordinates swap]</div>
+      <div class="explain">The axis of reflection is the mirror — it stays fixed. The coordinate perpendicular to the mirror is the one that changes sign. Reflecting across the x-axis: the x-axis is horizontal, and the perpendicular direction is vertical, so y flips. Reflecting across the y-axis: y stays fixed, x flips. Reflecting across y = x: both coordinates swap.</div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">Rotation 90° CCW — where the rule comes from</div>
+      <div class="math">A point (x, y) can be written as r·(cos θ, sin θ) where r = distance from origin.
+Rotating 90° CCW adds 90° to the angle θ:
+  r·(cos(θ+90°), sin(θ+90°)) = r·(−sin θ, cos θ) = (−y, x)
+
+So: (x, y) → (−y, x)
+Check: (4, 0) → (0, 4) ✓   [right → up, makes sense]
+       (0, 3) → (−3, 0) ✓  [up → left, makes sense]</div>
+      <div class="explain">The rule isn't arbitrary — it comes directly from the angle addition formulas. For any rotation rule, checking a simple point on an axis (like (1, 0) or (0, 1)) is the fastest way to verify it makes geometric sense.</div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">Dilation — why it fails the rigid test</div>
+      <div class="math">Pre-image: A = (1,1), B = (3,1)   Distance AB = 2
+After (x,y) → (2x, 2y):
+  A′ = (2,2), B′ = (6,2)          Distance A′B′ = 4
+
+Distance changed: 2 ≠ 4 → NOT rigid.
+Shape is preserved (angles unchanged) → similar, not congruent.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Common misconceptions</div>
+    <div class="warn"><div class="wlbl">Sign confusion — translation</div><p>"(x, y) → (x+3, y−2) moves left 3 and up 2." Test the origin: (0,0) → (3,−2) means right 3, down 2. The sign in the notation is the direction of movement, not its opposite.</p></div>
+    <div class="warn"><div class="wlbl">Reflection — which coordinate flips</div><p>"Reflecting across the x-axis flips the x-coordinate." It flips y. The axis you reflect across is horizontal (x-axis) — the change happens in the perpendicular (vertical) direction, which is y. Same logic: reflecting across the y-axis flips x.</p></div>
+    <div class="warn"><div class="wlbl">Rotation vs. reflection confusion</div><p>"90° CCW means (x,y) → (y,x)." That rule describes a reflection across y = x, not a rotation. The 90° CCW rotation rule is (x,y) → (−y, x). The negation of one coordinate is what distinguishes rotation from reflection.</p></div>
+  </div>
+</div>
+
+<!-- ======== PANEL 2 ======== -->
+<div class="panel" id="p1">
+  <div class="objective">
+    <div class="tag">Learning objective</div>
+    <p>I can derive an equation of a circle in the coordinate plane — connecting distances, squared binomials, and the structure of standard form.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Key vocabulary</div>
+    <div class="vocab-row">
+      <div class="vocab-item"><div class="vterm">Circle</div><div class="vdef">The set of all points in a plane that are exactly r units from a fixed center point (h, k). Every single point on the circle satisfies this condition — no points on the circle are closer or farther from the center than r.</div></div>
+      <div class="vocab-item"><div class="vterm">Center</div><div class="vdef">The fixed interior point equidistant from all points on the circle. Written as (h, k). The center does NOT lie on the circle itself — it lies inside it. It is the point from which all radii are drawn.</div></div>
+      <div class="vocab-item"><div class="vterm">Radius (r)</div><div class="vdef">The constant distance from the center to any point on the circle. Every radius of a given circle has the same length. In the equation, r appears squared as r² on the right side of standard form.</div></div>
+      <div class="vocab-item"><div class="vterm">Diameter</div><div class="vdef">A chord that passes through the center of the circle. Equal to 2r. Any diameter divides the circle into two semicircles. The longest chord in a circle is always a diameter.</div></div>
+      <div class="vocab-item"><div class="vterm">Standard form of a circle</div><div class="vdef">(x − h)² + (y − k)² = r². The center (h, k) and radius r are visible directly from this form. Reading the signs requires care: h and k are subtracted, so their sign in the equation is the opposite of what appears.</div></div>
+      <div class="vocab-item"><div class="vterm">Distance formula</div><div class="vdef">The distance between (x₁, y₁) and (x₂, y₂) equals √[(x₂−x₁)² + (y₂−y₁)²]. The circle equation is derived by setting this distance equal to r, then squaring both sides to remove the radical.</div></div>
+      <div class="vocab-item"><div class="vterm">Locus</div><div class="vdef">The set of all points satisfying a given geometric condition. A circle is a locus: all points at exactly distance r from a center. The equation of the circle is the algebraic expression of this locus condition.</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Derivation — from definition to equation</div>
+    <div class="example-block">
+      <div class="example-label">Where the equation comes from</div>
+      <div class="explain" style="margin-bottom:10px;">Begin with the definition: a point (x, y) is on the circle if and only if its distance from the center (h, k) equals r. Write this as a distance equation, then square both sides to eliminate the square root.</div>
+      <div class="math">Any point (x, y) on the circle must satisfy:
+  distance from (x, y) to (h, k)  =  r
+
+Apply the distance formula:
+  √[(x − h)² + (y − k)²]  =  r
+
+Both sides are non-negative, so squaring preserves the equation:
+  (x − h)² + (y − k)²  =  r²
+
+This is standard form. It is the Pythagorean theorem applied to
+the right triangle with legs (x−h) and (y−k) and hypotenuse r.</div>
+      <div class="explain">The equation is both necessary and sufficient: a point is on the circle if and only if its coordinates satisfy the equation. Points inside the circle give a sum less than r²; points outside give a sum greater than r².</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Interactive demo</div>
+    <div class="demo-box">
+      <canvas id="cc" height="300"></canvas>
+      <div class="demo-controls">
+        <div class="ctrl-grp"><label>Center h:</label><input type="range" id="ch" min="-5" max="5" value="2" step="1" style="width:80px;"><span id="chv">2</span></div>
+        <div class="ctrl-grp"><label>Center k:</label><input type="range" id="ck" min="-5" max="5" value="1" step="1" style="width:80px;"><span id="ckv">1</span></div>
+        <div class="ctrl-grp"><label>Radius r:</label><input type="range" id="cr" min="1" max="5" value="3" step="1" style="width:80px;"><span id="crv">3</span></div>
+      </div>
+    </div>
+    <div class="info-card" style="margin-top:10px;">
+      <div class="ilbl">Equation</div>
+      <div class="notation" id="circle-eq" style="font-size:15px;"></div>
+      <div class="idesc" id="circle-desc"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Clarifying examples</div>
+    <div class="example-block">
+      <div class="example-label">Center at the origin — simplest case</div>
+      <div class="math">Center: (0, 0),  radius: 5
+(x − 0)² + (y − 0)² = 5²
+x² + y² = 25</div>
+      <div class="explain">When h = 0 and k = 0, the terms (x − 0) and (y − 0) simplify to just x and y. Verification — does (3, 4) lie on the circle? Substitute: 3² + 4² = 9 + 16 = 25 ✓. Does (4, 4)? 4² + 4² = 32 ≠ 25 — so (4, 4) lies outside the circle (32 > 25 confirms this).</div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">Negative center coordinate — the sign trap</div>
+      <div class="math">Center: (−2, 3),  radius: 4
+
+Standard form always subtracts h:  (x − h)
+Substituting h = −2:  (x − (−2)) = (x + 2)
+
+Full equation:  (x + 2)² + (y − 3)² = 16
+
+Verify: does (2, 3) lie on this circle?
+  (2 + 2)² + (3 − 3)² = 16 + 0 = 16 ✓</div>
+      <div class="explain">The formula always subtracts h and k. When h is negative, subtracting a negative produces addition. Always substitute the actual value of h into (x − h) before simplifying — never copy the coordinate directly into the equation without tracking the subtraction.</div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">Reading center and radius from standard form</div>
+      <div class="math">(x − 5)² + (y + 1)² = 49
+
+Match to (x − h)² + (y − k)² = r²:
+  (x − 5)  matches (x − h)  → h = 5
+  (y + 1)  = (y − (−1))     → k = −1
+  r² = 49                   → r = √49 = 7
+
+Center: (5, −1)     Radius: 7</div>
+      <div class="explain">To find k, ask: "what value of k makes (y − k) equal to (y + 1)?" Since y + 1 = y − (−1), we get k = −1. The most common error is reading k = 1. Always solve from the structure of the binomial, not by reading the sign directly.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Common misconceptions</div>
+    <div class="warn"><div class="wlbl">Reading center signs directly</div><p>"(x − 5)² + (y + 1)² = 49 has center (5, 1)." The center is (5, −1). The y-term is (y + 1) = (y − (−1)), so k = −1. Match to (y − k) to find k — don't read the sign from the equation without solving.</p></div>
+    <div class="warn"><div class="wlbl">Forgetting the square root for radius</div><p>"r² = 49 so r = 49." The radius is √49 = 7. The right side of standard form is r², not r. Always take the square root after identifying r².</p></div>
+    <div class="warn"><div class="wlbl">Copying coordinates without tracking subtraction</div><p>"Center (−2, 3) gives (x − 2)²." It gives (x + 2)², because subtracting h = −2 yields x − (−2) = x + 2. Write out (x − h) with h substituted before simplifying.</p></div>
+  </div>
+</div>
+
+<!-- ======== PANEL 3 ======== -->
+<div class="panel" id="p2">
+  <div class="objective">
+    <div class="tag">Learning objective</div>
+    <p>I can complete the square to convert a general-form circle equation into standard form, then identify the center and radius.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Key vocabulary</div>
+    <div class="vocab-row">
+      <div class="vocab-item"><div class="vterm">General form of a circle</div><div class="vdef">x² + y² + Dx + Ey + F = 0. The expanded form of a circle equation with all terms on one side. The center and radius cannot be read directly from this form — they are hidden until the equation is converted to standard form.</div></div>
+      <div class="vocab-item"><div class="vterm">Perfect square trinomial</div><div class="vdef">A trinomial of the form x² + bx + (b/2)² that factors exactly as (x + b/2)². Recognizing and creating these is the core skill of completing the square. Example: x² − 6x + 9 = (x − 3)².</div></div>
+      <div class="vocab-item"><div class="vterm">Completing the square</div><div class="vdef">The technique of adding (b/2)² to both sides of an equation to convert x² + bx into a perfect square trinomial (x + b/2)². Applied separately to the x-terms and y-terms when working with circles.</div></div>
+      <div class="vocab-item"><div class="vterm">Completion value</div><div class="vdef">The constant (b/2)² added to both sides during completing the square. It is always the square of half the linear coefficient — never the half-coefficient itself. For x² − 6x: half of −6 is −3; completion value = (−3)² = 9.</div></div>
+      <div class="vocab-item"><div class="vterm">Leading coefficient</div><div class="vdef">The coefficient of x² (and y²) in the equation. The completing-the-square algorithm requires this to be exactly 1. If it is not 1, divide every single term in the equation — including the constant — by this coefficient first.</div></div>
+      <div class="vocab-item"><div class="vterm">Balance principle</div><div class="vdef">When completing the square, the same value added to the left side must also be added to the right side to keep the equation true. You are not "adding zero" — you are adding a value to both sides, preserving equality.</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Why this technique is needed</div>
+    <div class="example-block">
+      <div class="explain" style="margin-bottom:10px;">The general form x² + y² + Dx + Ey + F = 0 hides the center and radius inside the expanded terms. Completing the square reverses the expansion — it re-groups the x-terms and y-terms back into the binomial squares (x − h)² and (y − k)², making the center and radius visible again.</div>
+      <div class="math">General form (center and radius hidden):
+  x² + y² − 6x + 4y − 3 = 0
+
+Standard form (center and radius visible):
+  (x − 3)² + (y + 2)² = 16
+  → Center: (3, −2)   Radius: 4</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">The algorithm — step by step</div>
+    <div class="example-block">
+      <div class="explain" style="margin-bottom:8px;font-weight:500;color:var(--text);">Worked example: x² + y² − 6x + 4y − 3 = 0</div>
+      <div class="math">Step 1 — Group by variable; move constant to right side:
+  (x² − 6x + □) + (y² + 4y + □) = 3
+
+Step 2 — Find each completion value: (b/2)²
+  x-group: b = −6   →   (−6/2)² = (−3)² = 9
+  y-group: b =  4   →   ( 4/2)² = ( 2)² = 4
+
+Step 3 — Add completion values to BOTH sides:
+  (x² − 6x + 9) + (y² + 4y + 4)  =  3 + 9 + 4
+
+Step 4 — Factor each group as a perfect square:
+  (x − 3)² + (y + 2)²  =  16
+
+Step 5 — Read center and radius:
+  h = 3,  k = −2  →  Center (3, −2)
+  r² = 16          →  Radius = √16 = 4</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Interactive step-through</div>
+    <div class="demo-box" style="padding:1.25rem;">
+      <div style="margin-bottom:12px;">
+        <label style="font-size:13px;color:var(--text2);">Choose an example:</label>
+        <select id="sq-ex" style="margin-left:8px;">
+          <option value="0">x² + y² + 8x − 2y − 8 = 0</option>
+          <option value="1">2x² + 2y² − 12x + 8y − 24 = 0</option>
+          <option value="2">x² + y² − 5x + 3y + 2 = 0</option>
+        </select>
+      </div>
+      <div id="sq-steps" style="font-family:'Courier New',monospace;font-size:13px;line-height:2;"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button id="sq-prev" onclick="sqStep(-1)" style="padding:6px 16px;border:0.5px solid var(--border2);background:var(--bg);color:var(--text);border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit;">← Back</button>
+        <button id="sq-next" onclick="sqStep(1)" style="padding:6px 16px;border:0.5px solid var(--border2);background:var(--bg);color:var(--text);border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit;">Next →</button>
+        <span id="sq-counter" style="font-size:13px;color:var(--text3);align-self:center;margin-left:4px;"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Clarifying examples</div>
+    <div class="example-block">
+      <div class="example-label">Example 1 — integer arithmetic</div>
+      <div class="math">x² + y² + 8x − 2y − 8 = 0
+
+Completion values:
+  x: b = 8   → (8/2)²  = 4²  = 16
+  y: b = −2  → (−2/2)² = (−1)² = 1
+
+(x² + 8x + 16) + (y² − 2y + 1) = 8 + 16 + 1
+(x + 4)²        + (y − 1)²      = 25
+
+Center: (−4, 1)   Radius: √25 = 5
+
+Check: (x + 4)² = (x − (−4))² confirms h = −4</div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">Example 2 — leading coefficient ≠ 1</div>
+      <div class="math">2x² + 2y² − 12x + 8y − 24 = 0
+
+Step 0 (critical): leading coefficient = 2 ≠ 1.
+Divide EVERY term by 2:
+  x² + y² − 6x + 4y − 12 = 0
+
+Now apply the algorithm:
+  (x² − 6x + 9) + (y² + 4y + 4) = 12 + 9 + 4
+  (x − 3)²       + (y + 2)²      = 25
+
+Center: (3, −2)   Radius: 5</div>
+      <div class="explain">Dividing by the leading coefficient must happen before any other step. Completing the square on 2x² − 12x without dividing first gives a wrong answer — the algorithm assumes the x² coefficient is exactly 1.</div>
+    </div>
+    <div class="example-block">
+      <div class="example-label">Example 3 — fractional coefficients</div>
+      <div class="math">x² + y² − 5x + 3y + 2 = 0
+
+Completion values (fractions):
+  x: (−5/2)² = 25/4
+  y: ( 3/2)² =  9/4
+
+Add to both sides:
+  (x² − 5x + 25/4) + (y² + 3y + 9/4) = −2 + 25/4 + 9/4
+
+Simplify right side (common denominator 4):
+  −2 = −8/4
+  −8/4 + 25/4 + 9/4 = 26/4
+
+Factor:
+  (x − 5/2)² + (y + 3/2)² = 26/4
+
+Center: (5/2, −3/2)   Radius: √(26/4) = √26 / 2</div>
+      <div class="explain">The process is the same — only the arithmetic involves fractions. Keep a common denominator of 4 throughout and add terms on the right side explicitly. Switching to decimals mid-problem often introduces rounding errors.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Common errors</div>
+    <div class="warn"><div class="wlbl">Subtracting from the right side instead of adding</div><p>"I added 9 to the left, so I subtract 9 from the right." No — add 9 to both sides. The equation is balanced by adding the same quantity to each side. Think of it as: left side + 9 = right side + 9.</p></div>
+    <div class="warn"><div class="wlbl">Adding the half-coefficient instead of its square</div><p>"Half of −6 is −3, so I add −3." The completion value is the square of the half: (−3)² = 9, not −3. The formula is always (b/2)², and squaring removes the negative.</p></div>
+    <div class="warn"><div class="wlbl">Skipping the leading coefficient check</div><p>"I'll complete the square on 2x² − 12x directly." The algorithm requires the x² coefficient to be 1. Always divide the entire equation by the leading coefficient before starting. Missing this step produces a structurally incorrect standard form.</p></div>
+  </div>
+</div>
+
+<script>
+const panels=document.querySelectorAll('.panel'),tabs=document.querySelectorAll('.tab');
+function switchTab(i){panels.forEach((p,j)=>p.classList.toggle('active',j===i));tabs.forEach((t,j)=>t.classList.toggle('active',j===i));if(i===0)drawT();if(i===1)drawC();if(i===2)renderSqStep();}
+
+const tc=document.getElementById('tc'),tctx=tc.getContext('2d');
+const TDEFS={translate:{rigid:true,desc:'Every point shifts by the same vector. Distances and angles are preserved.'},reflect_x:{rigid:true,desc:'The x-axis is the mirror. y flips sign; x stays fixed.'},reflect_y:{rigid:true,desc:'The y-axis is the mirror. x flips sign; y stays fixed.'},reflect_yx:{rigid:true,desc:'The line y=x is the mirror. Coordinates swap: (x,y)→(y,x).'},rot90:{rigid:true,desc:'90° CCW about origin. Swap coordinates, then negate the new x.'},rot180:{rigid:true,desc:'Half-turn about origin. Both coordinates negate.'},rot270:{rigid:true,desc:'270° CCW = 90° CW about origin.'},dilation:{rigid:false,desc:'Distances multiply by k. Shape similar but NOT congruent — not rigid.'}};
+function tNotation(t){const dx=+document.getElementById('tx').value,dy=+document.getElementById('ty').value,k=+document.getElementById('dk').value,xs=dx>=0?`x+${dx}`:`x${dx}`,ys=dy>=0?`y+${dy}`:`y${dy}`;return{translate:`(x, y) → (${xs}, ${ys})`,reflect_x:'(x, y) → (x, −y)',reflect_y:'(x, y) → (−x, y)',reflect_yx:'(x, y) → (y, x)',rot90:'(x, y) → (−y, x)',rot180:'(x, y) → (−x, −y)',rot270:'(x, y) → (y, −x)',dilation:`(x, y) → (${k}x, ${k}y)`}[t];}
+function applyT(p,t){const dx=+document.getElementById('tx').value,dy=+document.getElementById('ty').value,k=+document.getElementById('dk').value;return{translate:{x:p.x+dx,y:p.y+dy},reflect_x:{x:p.x,y:-p.y},reflect_y:{x:-p.x,y:p.y},reflect_yx:{x:p.y,y:p.x},rot90:{x:-p.y,y:p.x},rot180:{x:-p.x,y:-p.y},rot270:{x:p.y,y:-p.x},dilation:{x:p.x*k,y:p.y*k}}[t]||p;}
+const PRE=[{x:1,y:1},{x:4,y:1},{x:1,y:4}],LBLS=['A','B','C'];
+function drawGrid(ctx,W,H,cx,cy,sc){ctx.strokeStyle='rgba(128,128,128,0.12)';ctx.lineWidth=0.5;for(let x=-11;x<=11;x++){ctx.beginPath();ctx.moveTo(cx+x*sc,0);ctx.lineTo(cx+x*sc,H);ctx.stroke();}for(let y=-6;y<=6;y++){ctx.beginPath();ctx.moveTo(0,cy+y*sc);ctx.lineTo(W,cy+y*sc);ctx.stroke();}ctx.strokeStyle='rgba(128,128,128,0.4)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();ctx.fillStyle='rgba(128,128,128,0.55)';ctx.font='10px monospace';for(let x=-9;x<=9;x+=3){if(x!==0)ctx.fillText(x,cx+x*sc-4,cy+12);}for(let y=-4;y<=4;y+=2){if(y!==0)ctx.fillText(-y,cx+4,cy+y*sc+4);}}
+function drawT(){tc.width=tc.offsetWidth||640;const W=tc.width,H=300,cx=W/2,cy=H/2,sc=Math.min(28,W/24),type=document.getElementById('ttype').value;function ts2(p){return{sx:cx+p.x*sc,sy:cy-p.y*sc};}tctx.clearRect(0,0,W,H);drawGrid(tctx,W,H,cx,cy,sc);if(type==='reflect_x'){tctx.strokeStyle='rgba(216,90,48,0.35)';tctx.lineWidth=1.5;tctx.setLineDash([5,4]);tctx.beginPath();tctx.moveTo(0,cy);tctx.lineTo(W,cy);tctx.stroke();tctx.setLineDash([]);}if(type==='reflect_y'){tctx.strokeStyle='rgba(216,90,48,0.35)';tctx.lineWidth=1.5;tctx.setLineDash([5,4]);tctx.beginPath();tctx.moveTo(cx,0);tctx.lineTo(cx,H);tctx.stroke();tctx.setLineDash([]);}if(type==='reflect_yx'){tctx.strokeStyle='rgba(216,90,48,0.35)';tctx.lineWidth=1.5;tctx.setLineDash([5,4]);tctx.beginPath();tctx.moveTo(cx-5*sc,cy+5*sc);tctx.lineTo(cx+5*sc,cy-5*sc);tctx.stroke();tctx.setLineDash([]);tctx.fillStyle='rgba(216,90,48,0.65)';tctx.font='11px sans-serif';tctx.fillText('y = x',cx+3.5*sc,cy-3.5*sc-4);}if(['rot90','rot180','rot270'].includes(type)){const ang={rot90:Math.PI/2,rot180:Math.PI,rot270:3*Math.PI/2}[type];tctx.strokeStyle='rgba(216,90,48,0.3)';tctx.lineWidth=1;tctx.setLineDash([3,3]);tctx.beginPath();tctx.arc(cx,cy,24,-Math.PI/2,-Math.PI/2-ang,true);tctx.stroke();tctx.setLineDash([]);tctx.fillStyle='rgba(216,90,48,0.65)';tctx.font='11px sans-serif';tctx.fillText({rot90:'90° CCW',rot180:'180°',rot270:'270° CCW'}[type],cx+26,cy-8);}const img=PRE.map(p=>applyT(p,type));function poly(pts,fill,stroke,dash=[]){tctx.setLineDash(dash);tctx.beginPath();pts.forEach((p,i)=>{const s=ts2(p);i===0?tctx.moveTo(s.sx,s.sy):tctx.lineTo(s.sx,s.sy);});tctx.closePath();tctx.fillStyle=fill;tctx.fill();tctx.strokeStyle=stroke;tctx.lineWidth=2;tctx.stroke();tctx.setLineDash([]);}poly(PRE,'rgba(55,138,221,0.1)','#378ADD');poly(img,'rgba(29,158,117,0.1)','#1D9E75',[5,4]);function verts(pts,color,prime){pts.forEach((p,i)=>{const s=ts2(p);tctx.beginPath();tctx.arc(s.sx,s.sy,4,0,Math.PI*2);tctx.fillStyle=color;tctx.fill();tctx.fillStyle='rgba(128,128,128,0.9)';tctx.font='10px monospace';tctx.fillText((prime?LBLS[i]+'′':LBLS[i])+'('+p.x+','+p.y+')',s.sx+5,s.sy-5);});}verts(PRE,'#378ADD',false);verts(img,'#1D9E75',true);tctx.fillStyle='#378ADD';tctx.fillRect(12,12,16,3);tctx.fillStyle='rgba(128,128,128,0.8)';tctx.font='12px sans-serif';tctx.fillText('Pre-image',32,18);tctx.fillStyle='#1D9E75';tctx.fillRect(12,26,16,3);tctx.fillText('Image',32,32);const def=TDEFS[type];document.getElementById('notation-text').textContent=tNotation(type);document.getElementById('desc-text').textContent=def.desc;const b=document.getElementById('rigid-badge');b.textContent=def.rigid?'Rigid':'Not rigid';b.className='badge '+(def.rigid?'badge-rigid':'badge-nonrigid');let ph='<div class="pt-row">';PRE.forEach((p,i)=>ph+=`<span class="pt-chip pt-pre">${LBLS[i]}(${p.x},${p.y})</span>`);ph+='</div><div style="font-size:11px;color:var(--text3);margin:4px 0 2px;">→ maps to</div><div class="pt-row">';img.forEach((p,i)=>ph+=`<span class="pt-chip pt-img">${LBLS[i]}′(${p.x},${p.y})</span>`);ph+='</div>';document.getElementById('pts-text').innerHTML=ph;document.getElementById('tx-ctrl').style.display=type==='translate'?'flex':'none';document.getElementById('ty-ctrl').style.display=type==='translate'?'flex':'none';document.getElementById('dk-ctrl').style.display=type==='dilation'?'flex':'none';}
+document.getElementById('ttype').addEventListener('change',drawT);['tx','ty'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{document.getElementById(id+'v').textContent=document.getElementById(id).value;drawT();}));document.getElementById('dk').addEventListener('input',()=>{document.getElementById('dkv').textContent=document.getElementById('dk').value;drawT();});
+
+const cc=document.getElementById('cc'),cctx=cc.getContext('2d');
+function drawC(){cc.width=cc.offsetWidth||640;const W=cc.width,H=300,cx=W/2,cy=H/2,sc=Math.min(30,W/22),h=+document.getElementById('ch').value,k=+document.getElementById('ck').value,r=+document.getElementById('cr').value;document.getElementById('chv').textContent=h;document.getElementById('ckv').textContent=k;document.getElementById('crv').textContent=r;cctx.clearRect(0,0,W,H);drawGrid(cctx,W,H,cx,cy,sc);const sx=cx+h*sc,sy=cy-k*sc;cctx.strokeStyle='#378ADD';cctx.lineWidth=2;cctx.fillStyle='rgba(55,138,221,0.08)';cctx.beginPath();cctx.arc(sx,sy,r*sc,0,Math.PI*2);cctx.fill();cctx.stroke();const px=sx+r*sc*0.707,py=sy-r*sc*0.707;cctx.strokeStyle='#1D9E75';cctx.lineWidth=1.5;cctx.setLineDash([4,3]);cctx.beginPath();cctx.moveTo(sx,sy);cctx.lineTo(px,py);cctx.stroke();cctx.setLineDash([]);cctx.strokeStyle='#D85A30';cctx.lineWidth=1.5;cctx.setLineDash([3,3]);cctx.beginPath();cctx.moveTo(sx,sy);cctx.lineTo(px,sy);cctx.stroke();cctx.beginPath();cctx.moveTo(px,sy);cctx.lineTo(px,py);cctx.stroke();cctx.setLineDash([]);cctx.strokeStyle='#D85A30';cctx.lineWidth=1;cctx.strokeRect(px-7,sy-7,7,7);cctx.fillStyle='#1D9E75';cctx.font='bold 12px monospace';cctx.fillText('r='+r,sx+(px-sx)/2-10,sy+(py-sy)/2-4);cctx.fillStyle='#D85A30';cctx.font='11px monospace';cctx.fillText('x−h',sx+(px-sx)/2-12,sy+14);cctx.fillText('y−k',px+4,sy+(py-sy)/2+4);cctx.fillStyle='#378ADD';cctx.beginPath();cctx.arc(sx,sy,5,0,Math.PI*2);cctx.fill();cctx.fillStyle='rgba(128,128,128,0.9)';cctx.font='12px monospace';cctx.fillText('('+h+','+k+')',sx+7,sy-7);const hs=h<0?`+${Math.abs(h)}`:(h===0?'':'\u2212'+h),ks=k<0?`+${Math.abs(k)}`:(k===0?'':'\u2212'+k);document.getElementById('circle-eq').textContent=`(x${hs})\u00B2 + (y${ks})\u00B2 = ${r*r}`;document.getElementById('circle-desc').textContent=`Center (${h}, ${k}), radius ${r}. A point lies on this circle if and only if substituting its coordinates into the equation produces a true statement.`;}
+['ch','ck','cr'].forEach(id=>document.getElementById(id).addEventListener('input',drawC));
+
+const SQ_EXAMPLES=[{steps:['Given: x\u00B2 + y\u00B2 + 8x \u2212 2y \u2212 8 = 0','Step 1 \u2014 group and move constant:\n(x\u00B2 + 8x + \u25A1) + (y\u00B2 \u2212 2y + \u25A1) = 8','Step 2 \u2014 completion values (b/2)\u00B2:\n  x: (8/2)\u00B2 = 4\u00B2 = 16\n  y: (\u22122/2)\u00B2 = (\u22121)\u00B2 = 1','Step 3 \u2014 add to BOTH sides:\n(x\u00B2 + 8x + 16) + (y\u00B2 \u2212 2y + 1) = 8 + 16 + 1','Step 4 \u2014 factor each perfect square:\n(x + 4)\u00B2 + (y \u2212 1)\u00B2 = 25','Result:\nCenter (\u22124, 1)   Radius = \u221A25 = 5']},{steps:['Given: 2x\u00B2 + 2y\u00B2 \u2212 12x + 8y \u2212 24 = 0','Step 1 \u2014 leading coefficient = 2 \u2260 1.\nDivide ALL terms by 2:\n  x\u00B2 + y\u00B2 \u2212 6x + 4y \u2212 12 = 0','Step 2 \u2014 group and move constant:\n(x\u00B2 \u2212 6x + \u25A1) + (y\u00B2 + 4y + \u25A1) = 12','Step 3 \u2014 completion values:\n  x: (\u22126/2)\u00B2 = (\u22123)\u00B2 = 9\n  y: (4/2)\u00B2  = (2)\u00B2   = 4','Step 4 \u2014 add to BOTH sides:\n(x\u00B2 \u2212 6x + 9) + (y\u00B2 + 4y + 4) = 12 + 9 + 4','Step 5 \u2014 factor:\n(x \u2212 3)\u00B2 + (y + 2)\u00B2 = 25','Result:\nCenter (3, \u22122)   Radius = \u221A25 = 5']},{steps:['Given: x\u00B2 + y\u00B2 \u2212 5x + 3y + 2 = 0','Step 1 \u2014 group and move constant:\n(x\u00B2 \u2212 5x + \u25A1) + (y\u00B2 + 3y + \u25A1) = \u22122','Step 2 \u2014 completion values (fractions):\n  x: (\u22125/2)\u00B2 = 25/4\n  y: (3/2)\u00B2   = 9/4','Step 3 \u2014 add to BOTH sides:\n(x\u00B2 \u2212 5x + 25/4) + (y\u00B2 + 3y + 9/4) = \u22122 + 25/4 + 9/4','Step 4 \u2014 simplify right side (denominator 4):\n\u22122 = \u22128/4\n\u22128/4 + 25/4 + 9/4 = 26/4','Step 5 \u2014 factor:\n(x \u2212 5/2)\u00B2 + (y + 3/2)\u00B2 = 26/4','Result:\nCenter (5/2, \u22123/2)   Radius = \u221A26 / 2']}];
+let sqIdx=0,sqStep_n=0;
+function renderSqStep(){const ex=SQ_EXAMPLES[sqIdx],total=ex.steps.length;let html='';for(let i=0;i<=sqStep_n&&i<total;i++){const l=i===sqStep_n;html+=`<div style="white-space:pre-wrap;padding:8px 12px;border-radius:6px;margin-bottom:4px;background:${l?'var(--bg2)':'transparent'};border:${l?'0.5px solid var(--border)':'none'};color:${l?'var(--text)':'var(--text3)'};font-size:13px;">${ex.steps[i]}</div>`;}document.getElementById('sq-steps').innerHTML=html;document.getElementById('sq-counter').textContent=`Step ${sqStep_n+1} of ${total}`;document.getElementById('sq-prev').disabled=sqStep_n===0;document.getElementById('sq-next').disabled=sqStep_n>=total-1;document.getElementById('sq-prev').style.opacity=sqStep_n===0?'0.4':'1';document.getElementById('sq-next').style.opacity=sqStep_n>=total-1?'0.4':'1';}
+function sqStep(dir){sqStep_n=Math.max(0,Math.min(SQ_EXAMPLES[sqIdx].steps.length-1,sqStep_n+dir));renderSqStep();}
+document.getElementById('sq-ex').addEventListener('change',function(){sqIdx=+this.value;sqStep_n=0;renderSqStep();});
+
+window.addEventListener('load',()=>{drawT();renderSqStep();});
+window.addEventListener('resize',()=>{const a=[...panels].findIndex(p=>p.classList.contains('active'));if(a===0)drawT();if(a===1)drawC();});
+document.querySelector('.tab[onclick="switchTab(1)"]').addEventListener('click',()=>setTimeout(drawC,50));
+</script>
+</body>
+</html>

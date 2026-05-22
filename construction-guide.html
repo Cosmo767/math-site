@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compass & Straightedge Constructions</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Lato:wght@300;400&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --border: #2a2f42;
+    --text: #e8e4da;
+    --muted: #7a7a8a;
+    --compass: #4da6ff;
+    --compass-faint: rgba(77,166,255,0.12);
+    --arc: rgba(77,166,255,0.5);
+    --line: #f0c060;
+    --line-faint: rgba(240,192,96,0.15);
+    --mark: #ff6b6b;
+    --mark-faint: rgba(255,107,107,0.18);
+    --green: #5dde8a;
+    --green-faint: rgba(93,222,138,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 3rem;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    letter-spacing: 0.01em;
+    text-align: center;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .tagline {
+    font-size: 0.82rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  /* Tab switcher */
+  .tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    padding: 0.55rem 1.4rem;
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    border-right: 1px solid var(--border);
+  }
+  .tab:last-child { border-right: none; }
+  .tab.active { background: var(--surface); color: var(--text); }
+  .tab:hover:not(.active) { color: var(--text); }
+
+  /* Main layout */
+  .lesson {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 620px;
+  }
+  .lesson.visible { display: flex; }
+
+  .canvas-wrap {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    position: relative;
+  }
+
+  canvas { display: block; width: 100%; }
+
+  /* Step controls */
+  .step-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1rem;
+    width: 100%;
+  }
+
+  .step-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .step-btn:hover:not(:disabled) { border-color: var(--compass); color: var(--compass); }
+  .step-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .step-counter {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--compass), var(--green));
+    border-radius: 2px;
+    transition: width 0.35s ease;
+  }
+
+  /* Step description */
+  .step-desc {
+    width: 100%;
+    margin-top: 0.9rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 0.9rem 1.1rem;
+    min-height: 64px;
+  }
+
+  .step-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--compass);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+
+  .step-body {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  .step-body em { color: var(--line); font-style: normal; font-weight: 400; }
+  .step-body strong { color: var(--compass); font-weight: 400; }
+  .step-body .mk { color: var(--mark); }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .legend span { display: flex; align-items: center; gap: 0.35rem; }
+  .leg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+</style>
+</head>
+<body>
+
+<h1>Compass &amp; Straightedge</h1>
+<p class="tagline">Step-by-step constructions</p>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('bisector')">Angle Bisector</button>
+  <button class="tab" onclick="switchTab('perp')">Perpendicular to a Point</button>
+</div>
+
+<!-- ANGLE BISECTOR LESSON -->
+<div class="lesson visible" id="lesson-bisector">
+  <div class="canvas-wrap">
+    <canvas id="c-bisector" width="600" height="340"></canvas>
+  </div>
+  <div class="step-row">
+    <button class="step-btn" id="prev-bisector" onclick="step('bisector',-1)" disabled>← Prev</button>
+    <div class="progress-bar"><div class="progress-fill" id="prog-bisector" style="width:0%"></div></div>
+    <span class="step-counter" id="ctr-bisector">0 / 5</span>
+    <button class="step-btn" id="next-bisector" onclick="step('bisector',1)">Next →</button>
+  </div>
+  <div class="step-desc">
+    <div class="step-title" id="title-bisector">Ready</div>
+    <div class="step-body" id="body-bisector">Press <strong>Next</strong> to begin the angle bisector construction.</div>
+  </div>
+  <div class="legend">
+    <span><span class="leg-dot" style="background:var(--compass);opacity:0.7"></span>Compass arc</span>
+    <span><span class="leg-dot" style="background:var(--line)"></span>Straightedge line</span>
+    <span><span class="leg-dot" style="background:var(--mark)"></span>Key intersection</span>
+  </div>
+</div>
+
+<!-- PERPENDICULAR LESSON -->
+<div class="lesson" id="lesson-perp">
+  <div class="canvas-wrap">
+    <canvas id="c-perp" width="600" height="340"></canvas>
+  </div>
+  <div class="step-row">
+    <button class="step-btn" id="prev-perp" onclick="step('perp',-1)" disabled>← Prev</button>
+    <div class="progress-bar"><div class="progress-fill" id="prog-perp" style="width:0%"></div></div>
+    <span class="step-counter" id="ctr-perp">0 / 5</span>
+    <button class="step-btn" id="next-perp" onclick="step('perp',1)">Next →</button>
+  </div>
+  <div class="step-desc">
+    <div class="step-title" id="title-perp">Ready</div>
+    <div class="step-body" id="body-perp">Press <strong>Next</strong> to begin the perpendicular-from-a-point construction.</div>
+  </div>
+  <div class="legend">
+    <span><span class="leg-dot" style="background:var(--compass);opacity:0.7"></span>Compass arc</span>
+    <span><span class="leg-dot" style="background:var(--line)"></span>Straightedge line</span>
+    <span><span class="leg-dot" style="background:var(--mark)"></span>Key intersection</span>
+  </div>
+</div>
+
+<script>
+// ── Shared helpers ──────────────────────────────────────────────────────────
+
+function lerp(a,b,t){ return a + (b-a)*t; }
+function pt(x,y){ return {x,y}; }
+function dist(a,b){ return Math.hypot(b.x-a.x, b.y-a.y); }
+function norm(a,b){ const d=dist(a,b); return {x:(b.x-a.x)/d, y:(b.y-a.y)/d}; }
+
+function drawArc(ctx, cx, cy, r, a1, a2, color, dash=[]){
+  ctx.save();
+  ctx.setLineDash(dash);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, a1, a2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawLine(ctx, a, b, color, width=1.4, dash=[]){
+  ctx.save();
+  ctx.setLineDash(dash);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.moveTo(a.x, a.y);
+  ctx.lineTo(b.x, b.y);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawDot(ctx, p, color, r=4){
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, r, 0, Math.PI*2);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.restore();
+}
+
+function label(ctx, text, p, ox, oy, color, size=13, mono=false){
+  ctx.save();
+  ctx.font = mono ? `${size}px 'DM Mono', monospace` : `${size}px 'DM Serif Display', serif`;
+  ctx.fillStyle = color;
+  ctx.fillText(text, p.x+ox, p.y+oy);
+  ctx.restore();
+}
+
+function compassCircle(ctx, cx, cy, r, color){
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1;
+  ctx.setLineDash([3,3]);
+  ctx.globalAlpha = 0.25;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+// ── State ───────────────────────────────────────────────────────────────────
+
+const state = {
+  bisector: { step: 0, total: 5 },
+  perp:     { step: 0, total: 5 }
+};
+
+// ── TAB SWITCH ──────────────────────────────────────────────────────────────
+
+function switchTab(id){
+  document.querySelectorAll('.lesson').forEach(el => el.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('lesson-' + id).classList.add('visible');
+  event.target.classList.add('active');
+}
+
+// ── STEP CONTROL ─────────────────────────────────────────────────────────────
+
+function step(id, dir){
+  const s = state[id];
+  s.step = Math.max(0, Math.min(s.total, s.step + dir));
+  document.getElementById('prev-' + id).disabled = s.step === 0;
+  document.getElementById('next-' + id).disabled = s.step === s.total;
+  document.getElementById('ctr-' + id).textContent = s.step + ' / ' + s.total;
+  document.getElementById('prog-' + id).style.width = (s.step / s.total * 100) + '%';
+  if(id === 'bisector') drawBisector(s.step);
+  else drawPerp(s.step);
+}
+
+// ── ANGLE BISECTOR ──────────────────────────────────────────────────────────
+// We bisect angle B of a clear angle ∠ABC
+
+const CV = { cx: 200, cy: 200 }; // vertex of the angle
+const CR1 = 60; // first compass radius (arc from vertex)
+
+// Two rays from vertex B
+const rayLen = 220;
+const angle1 = -0.38; // upper ray
+const angle2 =  0.62; // lower ray
+
+const B  = pt(CV.cx, CV.cy);
+const R1 = pt(B.x + Math.cos(angle1)*rayLen, B.y + Math.sin(angle1)*rayLen);
+const R2 = pt(B.x + Math.cos(angle2)*rayLen, B.y + Math.sin(angle2)*rayLen);
+
+// Points where first arc hits the two rays
+const P  = pt(B.x + Math.cos(angle1)*CR1, B.y + Math.sin(angle1)*CR1);
+const Q  = pt(B.x + Math.cos(angle2)*CR1, B.y + Math.sin(angle2)*CR1);
+
+// Second arcs from P and Q (equal radius) → intersection X
+const CR2 = dist(P, Q) * 0.72;
+
+// Find intersection of two circles (P, CR2) and (Q, CR2)
+function circleIntersect(c1, c2, r){
+  const d = dist(c1, c2);
+  const a = (r*r - r*r + d*d) / (2*d); // same radius → a = d/2
+  const h = Math.sqrt(r*r - a*a);
+  const mx = c1.x + a*(c2.x-c1.x)/d;
+  const my = c1.y + a*(c2.y-c1.y)/d;
+  // return the intersection farther from B
+  const ix1 = mx + h*(c2.y-c1.y)/d;
+  const iy1 = my - h*(c2.x-c1.x)/d;
+  const ix2 = mx - h*(c2.y-c1.y)/d;
+  const iy2 = my + h*(c2.x-c1.x)/d;
+  return dist(pt(ix1,iy1), B) > dist(pt(ix2,iy2), B) ? pt(ix1,iy1) : pt(ix2,iy2);
+}
+
+const X_bis = circleIntersect(P, Q, CR2);
+
+const bisSteps = [
+  { title: 'Step 1 — Place the compass at vertex B',
+    body:  'Set your compass to any convenient radius. Place the needle at the <em>vertex B</em> of the angle and draw an arc that crosses <strong>both rays</strong>.' },
+  { title: 'Step 2 — Mark points P and Q',
+    body:  'Label the two crossing points <span class="mk">P</span> and <span class="mk">Q</span>. These are equidistant from B on each ray.' },
+  { title: 'Step 3 — Compass at P, draw arc',
+    body:  'Without changing your compass width, place the needle at <span class="mk">P</span> and draw an arc roughly in the interior of the angle.' },
+  { title: 'Step 4 — Same radius at Q, draw arc',
+    body:  'Same compass width, needle at <span class="mk">Q</span>. Draw another arc crossing the one from P. Label the intersection <span class="mk">X</span>.' },
+  { title: 'Step 5 — Draw the bisector',
+    body:  'Use the straightedge to draw a ray from <em>B through X</em>. This ray bisects ∠PBQ exactly — the two half-angles are equal.' },
+];
+
+function drawBisector(s){
+  const canvas = document.getElementById('c-bisector');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  // Grid feel — faint dots
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,255,255,0.04)';
+  for(let x=20;x<W;x+=30) for(let y=20;y<H;y+=30){
+    ctx.beginPath(); ctx.arc(x,y,1,0,Math.PI*2); ctx.fill();
+  }
+  ctx.restore();
+
+  // Always draw the angle rays
+  drawLine(ctx, B, R1, '#e8e4da', 1.5);
+  drawLine(ctx, B, R2, '#e8e4da', 1.5);
+  drawDot(ctx, B, '#e8e4da', 5);
+  label(ctx, 'B', B, -18, 5, '#e8e4da', 15);
+
+  // s >= 1: first arc from B
+  if(s >= 1){
+    drawArc(ctx, B.x, B.y, CR1, angle1-0.05, angle2+0.05, 'var(--compass)');
+    compassCircle(ctx, B.x, B.y, CR1, 'var(--compass)');
+  }
+
+  // s >= 2: dots P and Q
+  if(s >= 2){
+    drawDot(ctx, P, 'var(--mark)', 4.5);
+    drawDot(ctx, Q, 'var(--mark)', 4.5);
+    label(ctx, 'P', P, 6, -6, 'var(--mark)', 13);
+    label(ctx, 'Q', Q, 6,  8, 'var(--mark)', 13);
+  }
+
+  // s >= 3: arc from P
+  if(s >= 3){
+    const a_pq = Math.atan2(Q.y-P.y, Q.x-P.x);
+    drawArc(ctx, P.x, P.y, CR2, a_pq - 0.9, a_pq + 1.1, 'var(--compass)');
+    compassCircle(ctx, P.x, P.y, CR2, 'var(--compass)');
+  }
+
+  // s >= 4: arc from Q, mark X
+  if(s >= 4){
+    const a_qp = Math.atan2(P.y-Q.y, P.x-Q.x);
+    drawArc(ctx, Q.x, Q.y, CR2, a_qp - 1.1, a_qp + 0.9, 'var(--compass)');
+    compassCircle(ctx, Q.x, Q.y, CR2, 'var(--compass)');
+    drawDot(ctx, X_bis, 'var(--mark)', 5);
+    label(ctx, 'X', X_bis, 8, -4, 'var(--mark)', 13);
+  }
+
+  // s >= 5: bisector ray
+  if(s >= 5){
+    // extend beyond X
+    const d = dist(B, X_bis);
+    const ux = (X_bis.x - B.x)/d, uy = (X_bis.y - B.y)/d;
+    const far = pt(B.x + ux*300, B.y + uy*300);
+    drawLine(ctx, B, far, 'var(--line)', 2);
+
+    // angle marks
+    const bisAngle = Math.atan2(X_bis.y - B.y, X_bis.x - B.x);
+    const tickR = 38;
+    ctx.save();
+    ctx.strokeStyle = 'var(--green)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([]);
+    // lower half
+    ctx.beginPath(); ctx.arc(B.x, B.y, tickR, bisAngle, angle2+0.01); ctx.stroke();
+    // upper half
+    ctx.beginPath(); ctx.arc(B.x, B.y, tickR, angle1-0.01, bisAngle); ctx.stroke();
+    ctx.restore();
+
+    // tick marks
+    [angle1 + (bisAngle - angle1)*0.5, bisAngle + (angle2 - bisAngle)*0.5].forEach(a => {
+      const tx = B.x + Math.cos(a)*(tickR+2), ty = B.y + Math.sin(a)*(tickR+2);
+      ctx.save(); ctx.strokeStyle='var(--green)'; ctx.lineWidth=1.5;
+      ctx.beginPath();
+      ctx.moveTo(tx - Math.sin(a)*5, ty + Math.cos(a)*5);
+      ctx.lineTo(tx + Math.sin(a)*5, ty - Math.cos(a)*5);
+      ctx.stroke(); ctx.restore();
+    });
+  }
+
+  // Update text
+  if(s === 0){
+    document.getElementById('title-bisector').textContent = 'Ready';
+    document.getElementById('body-bisector').innerHTML = 'Press <strong>Next</strong> to begin the angle bisector construction.';
+  } else {
+    document.getElementById('title-bisector').textContent = bisSteps[s-1].title;
+    document.getElementById('body-bisector').innerHTML = bisSteps[s-1].body;
+  }
+}
+
+// ── PERPENDICULAR FROM A POINT ────────────────────────────────────────────
+// Drop a perpendicular from point P (above the line) to line AB
+
+const lineA  = pt(60,  230);
+const lineB  = pt(540, 230);
+const Ppt    = pt(290, 100);  // the external point
+
+// Step 1: compass at P, radius r1, intersects line at C and D
+// P is 130px above the line; r1 must be > 130 to reach it
+const r1 = 160;
+const pToLine = 230 - 100; // = 130
+const dx_cd = Math.sqrt(r1*r1 - pToLine*pToLine); // ~93px
+const C_perp = pt(Ppt.x - dx_cd, 230);
+const D_perp = pt(Ppt.x + dx_cd, 230);
+
+// Step 2: arcs from C and D, radius r2, meet at E (below the line, mirror)
+const r2 = dist(C_perp, D_perp) * 0.65;
+// E is the other intersection (below line)
+function circleIntersectBelow(c1, c2, r){
+  const d = dist(c1,c2);
+  const a = d/2;
+  const h = Math.sqrt(r*r - a*a);
+  const mx = (c1.x+c2.x)/2, my = (c1.y+c2.y)/2;
+  const ix1 = mx + h*(c2.y-c1.y)/d, iy1 = my - h*(c2.x-c1.x)/d;
+  const ix2 = mx - h*(c2.y-c1.y)/d, iy2 = my + h*(c2.x-c1.x)/d;
+  // want the one below the line (higher y)
+  return iy1 > iy2 ? pt(ix1,iy1) : pt(ix2,iy2);
+}
+const E_perp = circleIntersectBelow(C_perp, D_perp, r2);
+const foot_perp = pt(Ppt.x, 230); // where perp meets the line
+
+const perpSteps = [
+  { title: 'Step 1 — Compass at P, arc across the line',
+    body:  'Set your compass wider than the distance to the line. Place the needle at <em>point P</em> and swing an arc that crosses the line at <strong>two points</strong>.' },
+  { title: 'Step 2 — Label C and D',
+    body:  'Call the two crossing points <span class="mk">C</span> and <span class="mk">D</span>. They are symmetric about the foot of the perpendicular.' },
+  { title: 'Step 3 — Compass at C, arc below the line',
+    body:  'Set your compass to a radius larger than half of CD. Place the needle at <span class="mk">C</span> and draw an arc <strong>on the opposite side</strong> of the line from P.' },
+  { title: 'Step 4 — Same radius at D, mark intersection E',
+    body:  'Same compass width, needle at <span class="mk">D</span>. Draw another arc below the line. Label the intersection <span class="mk">E</span>.' },
+  { title: 'Step 5 — Connect P to E',
+    body:  'Draw the line through <em>P</em> and <em>E</em>. It crosses the original line at a right angle — that crossing point is the <em>foot</em> of the perpendicular.' },
+];
+
+function drawPerp(s){
+  const canvas = document.getElementById('c-perp');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,255,255,0.04)';
+  for(let x=20;x<W;x+=30) for(let y=20;y<H;y+=30){
+    ctx.beginPath(); ctx.arc(x,y,1,0,Math.PI*2); ctx.fill();
+  }
+  ctx.restore();
+
+  // Always draw the line and point P
+  drawLine(ctx, lineA, lineB, '#e8e4da', 1.5);
+  drawDot(ctx, Ppt, '#e8e4da', 5);
+  label(ctx, 'P', Ppt, -18, 5, '#e8e4da', 15);
+
+  // s >= 1: arc from P crossing line
+  if(s >= 1){
+    // C is lower-left of P (~2.19 rad), D is lower-right (~0.95 rad).
+    // ctx.arc sweeps counter-clockwise; going CCW from a_D to a_C sweeps
+    // downward through the line (the bottom arc). Reversed would give the top arc.
+    const a_D = Math.atan2(D_perp.y - Ppt.y, D_perp.x - Ppt.x);
+    const a_C = Math.atan2(C_perp.y - Ppt.y, C_perp.x - Ppt.x);
+    drawArc(ctx, Ppt.x, Ppt.y, r1, a_D - 0.12, a_C + 0.12, 'var(--compass)');
+    compassCircle(ctx, Ppt.x, Ppt.y, r1, 'var(--compass)');
+  }
+
+  // s >= 2: C and D labels
+  if(s >= 2){
+    drawDot(ctx, C_perp, 'var(--mark)', 4.5);
+    drawDot(ctx, D_perp, 'var(--mark)', 4.5);
+    label(ctx, 'C', C_perp, -16, -6, 'var(--mark)', 13);
+    label(ctx, 'D', D_perp,   6, -6, 'var(--mark)', 13);
+  }
+
+  // s >= 3: arc from C below line
+  if(s >= 3){
+    // angle from C toward E region
+    const a_base = Math.atan2(E_perp.y - C_perp.y, E_perp.x - C_perp.x);
+    drawArc(ctx, C_perp.x, C_perp.y, r2, a_base - 0.8, a_base + 0.8, 'var(--compass)');
+    compassCircle(ctx, C_perp.x, C_perp.y, r2, 'var(--compass)');
+  }
+
+  // s >= 4: arc from D, mark E
+  if(s >= 4){
+    const a_base = Math.atan2(E_perp.y - D_perp.y, E_perp.x - D_perp.x);
+    drawArc(ctx, D_perp.x, D_perp.y, r2, a_base - 0.8, a_base + 0.8, 'var(--compass)');
+    compassCircle(ctx, D_perp.x, D_perp.y, r2, 'var(--compass)');
+    drawDot(ctx, E_perp, 'var(--mark)', 5);
+    label(ctx, 'E', E_perp, 8, 12, 'var(--mark)', 13);
+  }
+
+  // s >= 5: perpendicular line, right-angle mark, foot
+  if(s >= 5){
+    drawLine(ctx, Ppt, E_perp, 'var(--line)', 2);
+    drawDot(ctx, foot_perp, 'var(--line)', 5);
+
+    // right-angle square at foot
+    const sz = 12;
+    ctx.save();
+    ctx.strokeStyle = 'var(--green)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(foot_perp.x + sz, foot_perp.y);
+    ctx.lineTo(foot_perp.x + sz, foot_perp.y - sz);
+    ctx.lineTo(foot_perp.x,      foot_perp.y - sz);
+    ctx.stroke();
+    ctx.restore();
+
+    label(ctx, '90°', pt(foot_perp.x + 14, foot_perp.y - 16), 0, 0, 'var(--green)', 11, true);
+  }
+
+  if(s === 0){
+    document.getElementById('title-perp').textContent = 'Ready';
+    document.getElementById('body-perp').innerHTML = 'Press <strong>Next</strong> to begin the perpendicular-from-a-point construction.';
+  } else {
+    document.getElementById('title-perp').textContent = perpSteps[s-1].title;
+    document.getElementById('body-perp').innerHTML = perpSteps[s-1].body;
+  }
+}
+
+// Init
+drawBisector(0);
+drawPerp(0);
+</script>
+</body>
+</html>

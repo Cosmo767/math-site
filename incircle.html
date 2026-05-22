@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscribed Circle of a Triangle</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap');
+
+  :root {
+    --ink: #1a1208;
+    --parchment: #f5ede0;
+    --parchment2: #ede0cc;
+    --rust: #b04a1a;
+    --gold: #c9921a;
+    --blue: #1a4a7a;
+    --green: #2a6640;
+    --faint: rgba(26,18,8,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Source Serif 4', serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, var(--faint) 28px),
+      radial-gradient(ellipse at 80% 20%, #e8d5b0 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, #ddd0be 0%, transparent 50%);
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.95rem;
+    color: #6b5030;
+    margin-top: 0.3rem;
+  }
+
+  .divider {
+    width: 180px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0.8rem auto;
+  }
+
+  .canvas-wrap {
+    position: relative;
+    border: 1.5px solid #c4a96b;
+    border-radius: 2px;
+    box-shadow: 0 4px 32px rgba(100,70,20,0.18), inset 0 0 40px rgba(200,170,100,0.08);
+    background: var(--parchment2);
+    cursor: crosshair;
+  }
+
+  canvas { display: block; }
+
+  .controls {
+    display: flex;
+    gap: 0.7rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  button {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    border: 1px solid #b09050;
+    background: transparent;
+    color: var(--ink);
+    padding: 0.4rem 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    border-radius: 1px;
+  }
+
+  button:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+  button.active { background: var(--rust); color: #fff; border-color: var(--rust); }
+
+  .info-panel {
+    margin-top: 1.3rem;
+    max-width: 560px;
+    width: 100%;
+    border: 1px solid #c4a96b;
+    padding: 1rem 1.3rem;
+    background: rgba(255,248,235,0.7);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .info-panel h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.5rem;
+  }
+
+  .step { margin-bottom: 0.6rem; }
+  .step span {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--blue);
+    margin-right: 0.4em;
+  }
+
+  .measurements {
+    margin-top: 1rem;
+    font-size: 0.83rem;
+    color: #4a3820;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .m-item { display: flex; flex-direction: column; }
+  .m-label { font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: #8a6840; }
+  .m-value { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--ink); }
+
+  .hint {
+    font-size: 0.78rem;
+    color: #8a6840;
+    font-style: italic;
+    margin-top: 0.8rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>The Inscribed Circle</h1>
+  <div class="divider"></div>
+  <p class="subtitle">Drag the vertices · Watch the incircle follow</p>
+</header>
+
+<div class="canvas-wrap">
+  <canvas id="c" width="560" height="420"></canvas>
+</div>
+
+<div class="controls">
+  <button id="btnBisectors" class="active">Angle Bisectors</button>
+  <button id="btnPerp">Perpendiculars to Sides</button>
+  <button id="btnLabels">Labels</button>
+  <button id="btnReset">Reset</button>
+</div>
+
+<div class="info-panel">
+  <h2>Construction</h2>
+  <div class="step"><span>①</span> Bisect each interior angle — the three bisectors meet at the <em>incenter</em> <strong>I</strong>.</div>
+  <div class="step"><span>②</span> Drop a perpendicular from <strong>I</strong> to any side — its length is the <em>inradius</em> <strong>r</strong>.</div>
+  <div class="step"><span>③</span> Draw the circle centred at <strong>I</strong> with radius <strong>r</strong>. It is tangent to all three sides.</div>
+
+  <div class="measurements" id="meas">
+    <div class="m-item"><span class="m-label">Inradius r</span><span class="m-value" id="mR">—</span></div>
+    <div class="m-item"><span class="m-label">Perimeter 2s</span><span class="m-value" id="mP">—</span></div>
+    <div class="m-item"><span class="m-label">Area</span><span class="m-value" id="mA">—</span></div>
+    <div class="m-item"><span class="m-label">r = Area / s</span><span class="m-value" id="mF">—</span></div>
+  </div>
+</div>
+<p class="hint">Drag any vertex to reshape the triangle</p>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+
+// Triangle vertices (px)
+let pts = [
+  { x: 280, y: 70 },
+  { x: 100, y: 350 },
+  { x: 460, y: 350 }
+];
+
+let showBisectors = true;
+let showPerp = false;
+let showLabels = true;
+let dragging = null;
+
+// --- Math helpers ---
+function dist(a, b) { return Math.hypot(b.x - a.x, b.y - a.y); }
+
+function incenter(A, B, C) {
+  const a = dist(B, C), b = dist(A, C), c = dist(A, B);
+  const s = a + b + c;
+  return { x: (a*A.x + b*B.x + c*C.x)/s, y: (a*A.y + b*B.y + c*C.y)/s };
+}
+
+function inradius(A, B, C) {
+  const a = dist(B, C), b = dist(A, C), c = dist(A, B);
+  const s = (a + b + c) / 2;
+  const area = Math.abs((B.x-A.x)*(C.y-A.y) - (C.x-A.x)*(B.y-A.y)) / 2;
+  return { r: area / s, area, s };
+}
+
+function footOfPerp(P, A, B) {
+  // foot of perpendicular from P onto line AB
+  const dx = B.x-A.x, dy = B.y-A.y;
+  const t = ((P.x-A.x)*dx + (P.y-A.y)*dy) / (dx*dx + dy*dy);
+  return { x: A.x + t*dx, y: A.y + t*dy };
+}
+
+function bisectorPoint(vertex, p1, p2, len) {
+  // unit vector from vertex toward p1, and toward p2; bisect
+  const d1 = dist(vertex, p1), d2 = dist(vertex, p2);
+  const u1 = { x: (p1.x-vertex.x)/d1, y: (p1.y-vertex.y)/d1 };
+  const u2 = { x: (p2.x-vertex.x)/d2, y: (p2.y-vertex.y)/d2 };
+  const bx = u1.x + u2.x, by = u1.y + u2.y;
+  const blen = Math.hypot(bx, by);
+  return { x: vertex.x + (bx/blen)*len, y: vertex.y + (by/blen)*len };
+}
+
+// --- Drawing ---
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  const [A, B, C] = pts;
+  const I = incenter(A, B, C);
+  const { r, area, s } = inradius(A, B, C);
+
+  // Angle bisectors
+  if (showBisectors) {
+    ctx.save();
+    ctx.setLineDash([6, 5]);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#2a6640aa';
+    [[A,B,C],[B,A,C],[C,A,B]].forEach(([v,p1,p2]) => {
+      ctx.beginPath();
+      ctx.moveTo(v.x, v.y);
+      ctx.lineTo(I.x, I.y);
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  // Triangle fill
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.lineTo(C.x, C.y); ctx.closePath();
+  ctx.fillStyle = 'rgba(180,150,80,0.07)';
+  ctx.fill();
+  ctx.restore();
+
+  // Triangle sides
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.lineTo(C.x, C.y); ctx.closePath();
+  ctx.strokeStyle = '#1a1208';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+
+  // Incircle
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(I.x, I.y, r, 0, Math.PI*2);
+  ctx.fillStyle = 'rgba(26,74,122,0.07)';
+  ctx.fill();
+  ctx.strokeStyle = '#1a4a7a';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+
+  // Perpendiculars from I to each side (tangent points)
+  const feet = [
+    footOfPerp(I, B, C),
+    footOfPerp(I, A, C),
+    footOfPerp(I, A, B)
+  ];
+
+  if (showPerp) {
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#b04a1aaa';
+    feet.forEach(f => {
+      ctx.beginPath(); ctx.moveTo(I.x, I.y); ctx.lineTo(f.x, f.y); ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  // Right-angle marks at tangent feet
+  feet.forEach((f, i) => {
+    const sideA = i===0 ? B : A, sideB = i===0 ? C : i===1 ? C : B;
+    drawRightAngle(f, sideA, sideB, I);
+    // tangent point dot
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, 4, 0, Math.PI*2);
+    ctx.fillStyle = '#b04a1a';
+    ctx.fill();
+    ctx.restore();
+  });
+
+  // Incenter dot
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(I.x, I.y, 5, 0, Math.PI*2);
+  ctx.fillStyle = '#1a4a7a';
+  ctx.fill();
+  ctx.restore();
+
+  // Vertex dots
+  pts.forEach(p => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 6, 0, Math.PI*2);
+    ctx.fillStyle = '#1a1208';
+    ctx.fill();
+    ctx.restore();
+  });
+
+  // Labels
+  if (showLabels) {
+    ctx.font = "bold 15px 'Cinzel', serif";
+    ctx.fillStyle = '#1a1208';
+    [['A', A, -14, -10], ['B', B, -18, 18], ['C', C, 10, 18]].forEach(([lbl, p, ox, oy]) => {
+      ctx.fillText(lbl, p.x + ox, p.y + oy);
+    });
+
+    ctx.font = "italic bold 14px 'Cinzel', serif";
+    ctx.fillStyle = '#1a4a7a';
+    ctx.fillText('I', I.x + 8, I.y - 6);
+
+    if (showPerp) {
+      ctx.font = "italic 12px 'Source Serif 4', serif";
+      ctx.fillStyle = '#b04a1a';
+      feet.forEach((f, i) => {
+        const labels = ["D", "E", "F"];
+        ctx.fillText(labels[i], f.x + 6, f.y - 4);
+      });
+    }
+
+    // r label on first perp
+    if (showPerp && r > 20) {
+      const f = feet[0];
+      const mx = (I.x + f.x)/2, my = (I.y + f.y)/2;
+      ctx.font = "italic 12px 'Source Serif 4', serif";
+      ctx.fillStyle = '#b04a1a';
+      ctx.fillText('r', mx + 5, my);
+    }
+  }
+
+  // Measurements
+  document.getElementById('mR').textContent = r.toFixed(1) + ' px';
+  document.getElementById('mP').textContent = (2*s).toFixed(1) + ' px';
+  document.getElementById('mA').textContent = area.toFixed(1) + ' px²';
+  document.getElementById('mF').textContent = (area/s).toFixed(1) + ' px ✓';
+}
+
+function drawRightAngle(foot, sA, sB, I) {
+  const sz = 7;
+  // direction along side
+  const sd = dist(sA, sB);
+  const ux = (sB.x - sA.x)/sd, uy = (sB.y - sA.y)/sd;
+  // direction toward I
+  const di = dist(foot, I);
+  const vx = (I.x - foot.x)/di, vy = (I.y - foot.y)/di;
+
+  ctx.save();
+  ctx.strokeStyle = '#8a6840';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(foot.x + ux*sz, foot.y + uy*sz);
+  ctx.lineTo(foot.x + ux*sz + vx*sz, foot.y + uy*sz + vy*sz);
+  ctx.lineTo(foot.x + vx*sz, foot.y + vy*sz);
+  ctx.stroke();
+  ctx.restore();
+}
+
+// --- Interaction ---
+function ptAt(e) {
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = W / rect.width, scaleY = H / rect.height;
+  const touch = e.touches ? e.touches[0] : e;
+  return { x: (touch.clientX - rect.left)*scaleX, y: (touch.clientY - rect.top)*scaleY };
+}
+
+canvas.addEventListener('mousedown', e => {
+  const p = ptAt(e);
+  dragging = pts.findIndex(v => dist(v, p) < 16);
+});
+canvas.addEventListener('mousemove', e => {
+  if (dragging === null) return;
+  const p = ptAt(e);
+  pts[dragging] = { x: Math.max(10, Math.min(W-10, p.x)), y: Math.max(10, Math.min(H-10, p.y)) };
+  draw();
+});
+canvas.addEventListener('mouseup', () => dragging = null);
+canvas.addEventListener('mouseleave', () => dragging = null);
+
+canvas.addEventListener('touchstart', e => { e.preventDefault(); const p = ptAt(e); dragging = pts.findIndex(v => dist(v, p) < 22); });
+canvas.addEventListener('touchmove', e => { e.preventDefault(); if (dragging===null) return; const p = ptAt(e); pts[dragging] = { x: Math.max(10,Math.min(W-10,p.x)), y: Math.max(10,Math.min(H-10,p.y)) }; draw(); });
+canvas.addEventListener('touchend', () => dragging = null);
+
+document.getElementById('btnBisectors').addEventListener('click', function() {
+  showBisectors = !showBisectors;
+  this.classList.toggle('active', showBisectors);
+  draw();
+});
+document.getElementById('btnPerp').addEventListener('click', function() {
+  showPerp = !showPerp;
+  this.classList.toggle('active', showPerp);
+  draw();
+});
+document.getElementById('btnLabels').addEventListener('click', function() {
+  showLabels = !showLabels;
+  this.classList.toggle('active', showLabels);
+  draw();
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  pts = [{ x:280, y:70 },{ x:100, y:350 },{ x:460, y:350 }];
+  draw();
+});
+
+draw();
+</script>
+</body>
+</html>
