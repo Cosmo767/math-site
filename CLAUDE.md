@@ -17,7 +17,7 @@ Static HTML-only site. No framework, no package manager.
 
 - `index.html` — hub/landing page linking to all tools
 - `Geometry_cheat_sheet2.html` — main cheat sheet with 7 tabs
-- `geometry_lessons-1.html` — Coordinate Plane Unit: Transformations (live canvas), Equation of a Circle, Completing the Square (3 tabs)
+- `geometry_lessons_1.html` — Coordinate Plane Unit: Transformations (live canvas), Equation of a Circle, Completing the Square (3 tabs)
 - `geometry_lessons_2.html` — Conics & Circle Theorems: Parabolas, Inscribed Angles, Tangent Lines, Inscribed Quadrilaterals (4 tabs)
 - `construction-guide.html` — animated compass constructions on dark canvas: Angle Bisector, Perpendicular from a Point (2 tabs)
 - `incircle.html` — draggable incircle visualization; parchment style, shows angle bisectors meeting at the incenter
